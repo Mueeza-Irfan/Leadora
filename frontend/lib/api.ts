@@ -1,4 +1,3 @@
-import { DEMO_LEADS } from "./mockData";
 import {
   AgentTraceStep,
   DiscoveryQuery,
@@ -10,6 +9,90 @@ import {
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+
+const TOKEN_STORAGE_KEY = "leadora_access_token";
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  workspace: string;
+}
+
+export interface AuthResponse {
+  token: string;
+  user: AuthUser;
+}
+
+export function getStoredToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+}
+
+export function setStoredToken(token: string): void {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+  }
+}
+
+export function clearStoredToken(): void {
+  if (typeof window !== "undefined") {
+    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+  }
+}
+
+export async function signupUser(payload: {
+  name: string;
+  email: string;
+  password: string;
+  workspace: string;
+}): Promise<AuthResponse> {
+  const res = await fetch(`${API_BASE_URL}/api/auth/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || "Unable to create account.");
+  }
+  setStoredToken(data.token);
+  return data as AuthResponse;
+}
+
+export async function signinUser(payload: {
+  email: string;
+  password: string;
+}): Promise<AuthResponse> {
+  const res = await fetch(`${API_BASE_URL}/api/auth/signin`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || "Invalid email or password.");
+  }
+  setStoredToken(data.token);
+  return data as AuthResponse;
+}
+
+export async function fetchCurrentUser(): Promise<AuthUser | null> {
+  const token = getStoredToken();
+  if (!token) return null;
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      clearStoredToken();
+      return null;
+    }
+    return (await res.json()) as AuthUser;
+  } catch {
+    return null;
+  }
+}
 
 export function getApiBaseUrl(): string {
   return API_BASE_URL;
@@ -89,63 +172,37 @@ export async function discoverLeads(
   query: DiscoveryQuery
 ): Promise<DiscoveryResult> {
   const startedAt = performance.now();
+  const token = getStoredToken();
+  if (!token) {
+    throw new Error("Please sign in to run lead discovery.");
+  }
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 90000);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 90000);
     const res = await fetch(`${API_BASE_URL}/api/leads/discover`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(query),
       signal: controller.signal,
     });
-    clearTimeout(timeout);
-
-    if (res.ok) {
-      const data = await res.json();
-      const leads: Lead[] = Array.isArray(data) ? data : data.leads ?? [];
-      return {
-        leads,
-        source: "live",
-        durationMs: Math.round(performance.now() - startedAt),
-        trace: data.trace ?? buildTraceForQuery(query, leads.length),
-      };
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.detail || "Lead discovery failed.");
     }
-  } catch {
-    // Fall back to demo workspace when FastAPI backend isn't running locally
+    const leads: Lead[] = Array.isArray(data) ? data : data.leads ?? [];
+    return {
+      leads,
+      source: "live",
+      durationMs: Math.round(performance.now() - startedAt),
+      trace: data.trace ?? buildTraceForQuery(query, leads.length),
+    };
+  } finally {
+    clearTimeout(timeout);
   }
-
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-
-  const industryLower = query.industry.trim().toLowerCase();
-  const locationLower = query.location.trim().toLowerCase();
-
-  let filtered = DEMO_LEADS.filter((lead) => {
-    const matchesSignals =
-      query.signalFocus.length === 0 ||
-      lead.signals.some((sig) => query.signalFocus.includes(sig.category));
-    const matchesIndustry =
-      !industryLower ||
-      lead.industry.toLowerCase().includes(industryLower) ||
-      lead.description.toLowerCase().includes(industryLower);
-    const matchesLocation =
-      !locationLower || lead.location.toLowerCase().includes(locationLower);
-
-    return matchesSignals && (matchesIndustry || matchesLocation);
-  });
-
-  if (filtered.length === 0) {
-    filtered = DEMO_LEADS;
-  }
-
-  const leads = filtered.slice(0, query.maxLeads);
-
-  return {
-    leads,
-    source: "demo",
-    durationMs: Math.round(performance.now() - startedAt),
-    trace: buildTraceForQuery(query, leads.length),
-  };
 }
 
 export async function regenerateOutreach(
@@ -153,50 +210,29 @@ export async function regenerateOutreach(
   tone: OutreachTone,
   customNote?: string
 ): Promise<OutreachEmail> {
+  const token = getStoredToken();
+  if (!token) {
+    throw new Error("Please sign in to regenerate outreach.");
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
     const res = await fetch(`${API_BASE_URL}/api/leads/${lead.id}/outreach`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify({ tone, customNote, lead }),
       signal: controller.signal,
     });
-    clearTimeout(timeout);
-
-    if (res.ok) {
-      return await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.detail || "Outreach regeneration failed.");
     }
-  } catch {
-    // Fallback to tone-tailored generation in Demo Workspace
+    return data as OutreachEmail;
+  } finally {
+    clearTimeout(timeout);
   }
-
-  await new Promise((resolve) => setTimeout(resolve, 650));
-
-  const topSignal = lead.signals[0]?.title ?? "recent growth initiatives";
-  const noteLine = customNote?.trim()
-    ? `\nP.S. ${customNote.trim()}\n`
-    : "";
-
-  if (tone === "direct") {
-    return {
-      tone,
-      subject: `Quick question about ${lead.companyName} (${topSignal})`,
-      body: `Hi there,\n\nSaw ${lead.companyName} is focused on ${topSignal.toLowerCase()}. We help ${lead.industry} teams turn live buying signals into booked meetings without manual account research.\n\nWorth a 10-minute look this week?\n${noteLine}\nBest,\nAlex`,
-    };
-  }
-
-  if (tone === "executive") {
-    return {
-      tone,
-      subject: `${lead.companyName} GTM efficiency + ${topSignal}`,
-      body: `Hi Leadership Team,\n\nFollowing ${lead.companyName}'s ${topSignal.toLowerCase()}, scaling outbound pipeline without bloating SDR headcount is usually top of mind.\n\nLeadora combines Olostep web research with explainable intent scoring so your team only pursues verified, high-fit accounts.\n${noteLine}\nOpen to a brief executive overview?\n\nBest,\nAlex`,
-    };
-  }
-
-  return {
-    tone,
-    subject: `Researching accounts like ${lead.companyName}`,
-    body: `Hi team,\n\nNoticed ${lead.companyName}'s momentum around ${topSignal.toLowerCase()} in ${lead.location}. With ${lead.employeeRange} employees, keeping outbound messaging grounded in real company research makes all the difference.\n\nWe built Leadora to surface those exact signals and draft tailored outreach automatically.\n${noteLine}\nWould you be open to a quick walkthrough?\n\nBest,\nAlex`,
-  };
 }

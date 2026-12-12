@@ -1,10 +1,11 @@
 import time
-from typing import List
+from typing import Any, Dict, List
 from urllib.parse import urlparse
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.agents.lead_agent import LeadResearchAgent
+from app.api.routes.auth import get_current_user
 from app.db.repository import get_lead_repository
 from app.schemas.lead import (
     DiscoveryRequest,
@@ -150,6 +151,7 @@ def _to_frontend_lead(record: LeadRecord, index: int) -> FrontendLead:
 @router.post("/discover", response_model=FrontendDiscoveryResponse)
 async def discover_leads_for_frontend(
     query: FrontendDiscoveryQuery,
+    _current_user: Dict[str, Any] = Depends(get_current_user),
 ) -> FrontendDiscoveryResponse:
     """Frontend-compatible discovery endpoint matching frontend/lib/api.ts."""
     started = time.perf_counter()
@@ -228,6 +230,7 @@ async def discover_leads_for_frontend(
 async def regenerate_lead_outreach(
     lead_id: str,
     payload: FrontendOutreachRequest,
+    _current_user: Dict[str, Any] = Depends(get_current_user),
 ) -> FrontendOutreachEmail:
     """Regenerate personalized outreach email for a lead with chosen tone and optional note."""
     lead = payload.lead

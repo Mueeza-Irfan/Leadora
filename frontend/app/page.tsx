@@ -15,8 +15,12 @@ import {
   WorkspaceSidebar,
   WorkspaceTab,
 } from "@/components/WorkspaceSidebar";
-import { checkBackendHealth, discoverLeads } from "@/lib/api";
-import { DEMO_LEADS } from "@/lib/mockData";
+import {
+  AuthUser,
+  checkBackendHealth,
+  discoverLeads,
+  fetchCurrentUser,
+} from "@/lib/api";
 import { DiscoveryQuery, Lead, OutreachEmail } from "@/lib/types";
 import { Bell, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -35,24 +39,39 @@ export default function HomePage() {
   const [surface, setSurface] = useState<
     "landing" | "signin" | "signup" | "workspace"
   >("landing");
-  const [userInitial, setUserInitial] = useState("M");
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+  const [pendingTab, setPendingTab] = useState<"overview" | "research" | "leads">(
+    "overview"
+  );
+  const [userInitial, setUserInitial] = useState("U");
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("overview");
-  const [leads, setLeads] = useState<Lead[]>(DEMO_LEADS);
-  const [savedIds, setSavedIds] = useState<string[]>([DEMO_LEADS[0]?.id ?? ""]);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
   const [statuses, setStatuses] = useState<Record<string, string>>({});
   const [isDiscovering, setIsDiscovering] = useState(false);
   const [hasCompletedRun, setHasCompletedRun] = useState(false);
-  const [searchesCount, setSearchesCount] = useState(3);
+  const [searchesCount, setSearchesCount] = useState(0);
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     checkBackendHealth().then(setBackendOnline);
+    fetchCurrentUser().then((user) => {
+      if (user) {
+        setCurrentUser(user);
+        setUserInitial((user.name[0] || "U").toUpperCase());
+      }
+    });
   }, []);
 
   const handleEnterWorkspace = (
     initialTab: "overview" | "research" | "leads" = "overview"
   ) => {
+    if (!currentUser) {
+      setPendingTab(initialTab);
+      setSurface("signin");
+      return;
+    }
     setActiveTab(initialTab);
     setSurface("workspace");
   };
@@ -94,14 +113,15 @@ export default function HomePage() {
     );
   }
 
-  if (surface === "signin" || surface === "signup") {
+  if (surface === "signin" || surface === "signup" || !currentUser) {
     return (
       <AuthScreen
-        initialMode={surface}
+        initialMode={surface === "signup" ? "signup" : "signin"}
         onBack={() => setSurface("landing")}
         onSuccess={(user) => {
-          setUserInitial((user.name[0] || "M").toUpperCase());
-          setActiveTab("overview");
+          setCurrentUser(user);
+          setUserInitial((user.name[0] || "U").toUpperCase());
+          setActiveTab(pendingTab);
           setSurface("workspace");
         }}
       />

@@ -92,15 +92,65 @@ def test_api_end_to_end_mock_mode() -> None:
     assert first_lead["company_name"] in csv_resp.text
 
 
-def test_frontend_compat_endpoints_mock_mode() -> None:
+def test_frontend_compat_endpoints_mock_mode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.db import auth_repository
+
+    monkeypatch.setattr(
+        auth_repository,
+        "get_user_repository",
+        lambda: auth_repository.UserRepository(db_path=tmp_path / "users.db"),
+    )
+    from app.api.routes import auth as auth_routes
+
+    monkeypatch.setattr(auth_routes, "get_user_repository", auth_repository.get_user_repository)
+
     client = TestClient(app)
 
     health = client.get("/health")
     assert health.status_code == 200
     assert health.json()["status"] == "ok"
 
+    # Unauthenticated discovery must be blocked
+    unauth = client.post(
+        "/api/leads/discover",
+        json={
+            "industry": "B2B SaaS",
+            "location": "United States",
+            "icpDescription": "Mid-market revenue teams adopting AI workflows",
+            "signalFocus": ["hiring", "tech_adoption"],
+            "maxLeads": 3,
+        },
+    )
+    assert unauth.status_code == 401
+
+    # Sign up, sign in, and verify /api/auth/me
+    signup = client.post(
+        "/api/auth/signup",
+        json={
+            "name": "Mueeza Irfan",
+            "email": "mueeza@leadora.ai",
+            "password": "securepassword123",
+            "workspace": "Leadora HQ",
+        },
+    )
+    assert signup.status_code == 201
+    token = signup.json()["token"]
+    assert signup.json()["user"]["email"] == "mueeza@leadora.ai"
+
+    signin = client.post(
+        "/api/auth/signin",
+        json={"email": "mueeza@leadora.ai", "password": "securepassword123"},
+    )
+    assert signin.status_code == 200
+    headers = {"Authorization": f"Bearer {signin.json()['token']}"}
+
+    me = client.get("/api/auth/me", headers=headers)
+    assert me.status_code == 200
+    assert me.json()["name"] == "Mueeza Irfan"
+
     discover = client.post(
         "/api/leads/discover",
+        headers=headers,
         json={
             "industry": "B2B SaaS",
             "location": "United States",
@@ -122,6 +172,7 @@ def test_frontend_compat_endpoints_mock_mode() -> None:
 
     outreach = client.post(
         f"/api/leads/{lead['id']}/outreach",
+        headers=headers,
         json={"tone": "executive", "customNote": "Mention Q1 rollout", "lead": lead},
     )
     assert outreach.status_code == 200

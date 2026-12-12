@@ -1,7 +1,19 @@
 -- Leadora (IntentFlow AI) initial Supabase schema
 
+create table if not exists public.users (
+    id uuid primary key,
+    name text not null,
+    email text unique not null,
+    workspace text not null default 'My Workspace',
+    password_hash text not null,
+    created_at timestamptz not null default now()
+);
+
+create index if not exists idx_users_email on public.users(email);
+
 create table if not exists public.discovery_runs (
     id uuid primary key,
+    user_id uuid references public.users(id) on delete set null,
     industry text not null,
     location text not null,
     icp_description text not null,

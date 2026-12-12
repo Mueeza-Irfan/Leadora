@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     SUPABASE_URL: str = ""
     SUPABASE_KEY: str = ""
 
+    # Auth
+    APP_SECRET_KEY: str = "leadora-dev-secret-change-in-prod"
+    ACCESS_TOKEN_EXPIRE_HOURS: int = 72
+
     model_config = SettingsConfigDict(
         env_file=[str(ROOT_DIR / ".env"), str(BACKEND_DIR / ".env")],
         env_file_encoding="utf-8",

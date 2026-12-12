@@ -1,12 +1,13 @@
 "use client";
 
+import { AuthUser, signinUser, signupUser } from "@/lib/api";
 import { ArrowLeft, ArrowRight, Lock, Mail, User } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { LeadoraLogo } from "./LeadoraLogo";
 
 interface AuthScreenProps {
   initialMode: "signin" | "signup";
-  onSuccess: (user: { name: string; email: string; workspace: string }) => void;
+  onSuccess: (user: AuthUser) => void;
   onBack: () => void;
 }
 
@@ -20,14 +21,34 @@ export function AuthScreen({
   const [workspace, setWorkspace] = useState("My Workspace");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    onSuccess({
-      name: name.trim() || "Mueeza Irfan",
-      email: email.trim() || "team@leadora.ai",
-      workspace: workspace.trim() || "My Workspace",
-    });
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      const result =
+        mode === "signup"
+          ? await signupUser({
+              name: name.trim(),
+              email: email.trim(),
+              password,
+              workspace: workspace.trim() || "My Workspace",
+            })
+          : await signinUser({
+              email: email.trim(),
+              password,
+            });
+      onSuccess(result.user);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Authentication failed. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -129,11 +150,22 @@ export function AuthScreen({
               </div>
             </div>
 
+            {error && (
+              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+                {error}
+              </div>
+            )}
+
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#5E2BFF] py-2.5 text-xs font-semibold text-white shadow-md shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+              disabled={isSubmitting}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#5E2BFF] py-2.5 text-xs font-semibold text-white shadow-md shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {mode === "signin" ? "Sign in" : "Create account"}
+              {isSubmitting
+                ? "Please wait..."
+                : mode === "signin"
+                  ? "Sign in"
+                  : "Create account"}
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </form>
