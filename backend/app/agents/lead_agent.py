@@ -153,22 +153,37 @@ class LeadResearchAgent:
                     }
                 )
         else:
-            mapped_urls = await self.olostep.map_site(
-                url=website,
-                search_query="careers hiring blog news product pricing about",
-                top_n=15,
-            )
-            target_urls = select_high_signal_urls(
-                urls=mapped_urls,
-                base_url=website,
-                max_urls=self.settings.OLOSTEP_MAX_SCRAPES_PER_COMPANY,
-            )
+            try:
+                mapped_urls = await self.olostep.map_site(
+                    url=website,
+                    search_query="careers hiring blog news product pricing about",
+                    top_n=15,
+                )
+                target_urls = select_high_signal_urls(
+                    urls=mapped_urls,
+                    base_url=website,
+                    max_urls=self.settings.OLOSTEP_MAX_SCRAPES_PER_COMPANY,
+                )
+            except Exception:
+                target_urls = [website]
+
             for target_url in target_urls:
-                scraped = await self.olostep.scrape(url_to_scrape=target_url)
+                try:
+                    scraped = await self.olostep.scrape(url_to_scrape=target_url)
+                    pages.append(
+                        {
+                            "url": scraped["url"],
+                            "markdown": scraped["markdown"],
+                        }
+                    )
+                except Exception:
+                    continue
+
+            if not pages:
                 pages.append(
                     {
-                        "url": scraped["url"],
-                        "markdown": scraped["markdown"],
+                        "url": website,
+                        "markdown": f"# {company['company_name']}\n{company['description']}",
                     }
                 )
 
