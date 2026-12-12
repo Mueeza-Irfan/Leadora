@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Environment variables (keep .env.example tracked)
+.env.local
+.env.*.local
+
+# Next.js / Node.js (Frontend)
+node_modules/
+.next/
+out/
