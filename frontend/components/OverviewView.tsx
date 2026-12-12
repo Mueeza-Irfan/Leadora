@@ -187,12 +187,29 @@ export function OverviewView({
             Pipeline snapshot
           </h3>
           <div className="mt-5 flex items-center justify-around gap-4">
-            <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-[10px] border-[#7C3AED] text-center">
-              <span className="text-xl font-extrabold text-slate-900 dark:text-white">
-                {leads.length}
-              </span>
-              <span className="text-[10px] text-slate-400">total leads</span>
-            </div>
+            {(() => {
+              const total = leads.length || 1;
+              const hotEnd = Math.round((hotLeads.length / total) * 100);
+              const warmEnd = hotEnd + Math.round((warmLeads.length / total) * 100);
+              const gradient =
+                leads.length === 0
+                  ? "conic-gradient(#cbd5e1 0% 100%)"
+                  : `conic-gradient(#7C3AED 0% ${hotEnd}%, #F59E0B ${hotEnd}% ${warmEnd}%, #94A3B8 ${warmEnd}% 100%)`;
+
+              return (
+                <div
+                  className="relative flex h-28 w-28 items-center justify-center rounded-full p-2.5 shadow-inner"
+                  style={{ background: gradient }}
+                >
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#FAF8FF] text-center dark:bg-[#1C1530]">
+                    <span className="text-xl font-extrabold text-slate-900 dark:text-white">
+                      {leads.length}
+                    </span>
+                    <span className="text-[10px] text-slate-400">total leads</span>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between gap-6">
