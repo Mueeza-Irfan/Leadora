@@ -111,7 +111,7 @@ export function OverviewView({
       {/* Banner */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F5F3FF]/40 bg-gradient-to-r from-[#FAF8FF]/50 via-[#FAF8FF] to-[#FAF8FF]/40 p-5 dark:border-[#F5F3FF]/30 dark:from-[#1B1035] dark:via-[#140E29] dark:to-[#1B1035]">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F3FF] text-white">
+          <div className="animate-float flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/20">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
