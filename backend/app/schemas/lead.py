@@ -153,6 +153,7 @@ class FrontendLead(BaseModel):
     id: str
     companyName: str
     domain: str
+    contactEmail: Optional[str] = None
     industry: str
     location: str
     employeeRange: str

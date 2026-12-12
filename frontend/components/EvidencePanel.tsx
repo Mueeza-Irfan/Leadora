@@ -43,6 +43,7 @@ export function EvidencePanel({
   const [subject, setSubject] = useState(lead?.outreach.subject ?? "");
   const [body, setBody] = useState(lead?.outreach.body ?? "");
   const [recipientEmail, setRecipientEmail] = useState(() => {
+    if (lead?.contactEmail) return lead.contactEmail;
     const cleanDomain = (lead?.domain ?? "")
       .replace(/^https?:\/\//, "")
       .replace(/^www\./, "")

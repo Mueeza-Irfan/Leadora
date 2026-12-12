@@ -1,3 +1,4 @@
+import re
 import time
 from typing import Any, Dict, List
 from urllib.parse import urlparse
@@ -38,6 +39,18 @@ _SIGNAL_MAP = {
 def _extract_domain(website: str) -> str:
     parsed = urlparse(website if "://" in website else f"https://{website}")
     return (parsed.netloc or website).removeprefix("www.")
+
+
+def _extract_contact_email(record: LeadRecord) -> str | None:
+    texts = [record.description or ""]
+    texts.extend(sig.evidence_snippet or "" for sig in record.signals)
+    texts.extend(ev.snippet or "" for ev in getattr(record, "evidence", []))
+    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    for text in texts:
+        for match in re.findall(pattern, text):
+            if not match.lower().endswith((".png", ".jpg", ".jpeg", ".svg", ".webp")):
+                return match
+    return None
 
 
 def _page_title_from_url(url: str, company_name: str) -> str:
@@ -134,6 +147,7 @@ def _to_frontend_lead(record: LeadRecord, index: int) -> FrontendLead:
         id=lead_id,
         companyName=record.company_name,
         domain=domain,
+        contactEmail=_extract_contact_email(record),
         industry=record.industry,
         location=record.location,
         employeeRange="50-250",

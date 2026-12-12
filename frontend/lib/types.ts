@@ -47,6 +47,7 @@ export interface Lead {
   id: string;
   companyName: string;
   domain: string;
+  contactEmail?: string | null;
   industry: string;
   location: string;
   employeeRange: string;
