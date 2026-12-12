@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: "LEADORA — Find Smarter. Connect Better.",
   description:
     "AI-powered B2B lead discovery, buying-signal detection, verified web evidence, and personalized outreach.",
+  icons: {
+    icon: "/leadora-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
