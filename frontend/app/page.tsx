@@ -116,7 +116,11 @@ export default function HomePage() {
     setIsDiscovering(true);
     try {
       const result = await discoverLeads(query);
-      setLeads(result.leads);
+      setLeads((prev) => {
+        const seen = new Set(result.leads.map((l) => l.domain.toLowerCase()));
+        const kept = prev.filter((l) => !seen.has(l.domain.toLowerCase()));
+        return [...result.leads, ...kept];
+      });
       setHasCompletedRun(true);
       setSearchesCount((c) => c + 1);
     } finally {
