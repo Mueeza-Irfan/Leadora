@@ -92,7 +92,7 @@ export async function discoverLeads(
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2500);
+    const timeout = setTimeout(() => controller.abort(), 90000);
     const res = await fetch(`${API_BASE_URL}/api/leads/discover`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -155,7 +155,7 @@ export async function regenerateOutreach(
 ): Promise<OutreachEmail> {
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2500);
+    const timeout = setTimeout(() => controller.abort(), 30000);
     const res = await fetch(`${API_BASE_URL}/api/leads/${lead.id}/outreach`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
