@@ -11,6 +11,7 @@ import {
   Loader2,
   Mail,
   RefreshCw,
+  Send,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -41,6 +42,13 @@ export function EvidencePanel({
   );
   const [subject, setSubject] = useState(lead?.outreach.subject ?? "");
   const [body, setBody] = useState(lead?.outreach.body ?? "");
+  const [recipientEmail, setRecipientEmail] = useState(() => {
+    const cleanDomain = (lead?.domain ?? "")
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "")
+      .replace(/\/.*$/, "");
+    return cleanDomain ? `contact@${cleanDomain}` : "";
+  });
   const [customNote, setCustomNote] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -261,6 +269,23 @@ export function EvidencePanel({
 
           <div>
             <label
+              htmlFor="recipient-email"
+              className="block text-xs font-semibold text-slate-700"
+            >
+              Recipient Email
+            </label>
+            <input
+              id="recipient-email"
+              type="email"
+              value={recipientEmail}
+              onChange={(e) => setRecipientEmail(e.target.value)}
+              placeholder="contact@company.com"
+              className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-[#7C3AED] focus:bg-[#FAF8FF]"
+            />
+          </div>
+
+          <div>
+            <label
               htmlFor="email-subject"
               className="block text-xs font-semibold text-slate-700"
             >
@@ -308,12 +333,12 @@ export function EvidencePanel({
             />
           </div>
 
-          <div className="flex items-center gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
               onClick={() => handleRegenerate(tone)}
               disabled={isGenerating}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#FAF8FF] disabled:opacity-60"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#F5F3FF] disabled:opacity-60"
             >
               {isGenerating ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -326,20 +351,32 @@ export function EvidencePanel({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#8B5CF6]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#F5F3FF]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5" />
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
                   Copied!
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  Copy Email
+                  Copy
                 </>
               )}
             </button>
+
+            <a
+              href={`mailto:${encodeURIComponent(
+                recipientEmail.trim()
+              )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                body
+              )}`}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#6D28D9]"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Send Email
+            </a>
           </div>
         </div>
       )}
