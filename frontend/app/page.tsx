@@ -20,6 +20,7 @@ import {
   checkBackendHealth,
   discoverLeads,
   fetchCurrentUser,
+  fetchSavedLeads,
 } from "@/lib/api";
 import { DiscoveryQuery, Lead, OutreachEmail } from "@/lib/types";
 import { Bell, Moon, Sun } from "lucide-react";
@@ -60,6 +61,9 @@ export default function HomePage() {
       if (user) {
         setCurrentUser(user);
         setUserInitial((user.name[0] || "U").toUpperCase());
+        fetchSavedLeads().then((saved) => {
+          if (saved.length > 0) setLeads(saved);
+        });
       }
     });
   }, []);
@@ -121,6 +125,9 @@ export default function HomePage() {
         onSuccess={(user) => {
           setCurrentUser(user);
           setUserInitial((user.name[0] || "U").toUpperCase());
+          fetchSavedLeads().then((saved) => {
+            if (saved.length > 0) setLeads(saved);
+          });
           setActiveTab(pendingTab);
           setSurface("workspace");
         }}

@@ -168,6 +168,21 @@ export function buildTraceForQuery(
   ];
 }
 
+export async function fetchSavedLeads(): Promise<Lead[]> {
+  const token = getStoredToken();
+  if (!token) return [];
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/leads`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? (data as Lead[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function discoverLeads(
   query: DiscoveryQuery
 ): Promise<DiscoveryResult> {

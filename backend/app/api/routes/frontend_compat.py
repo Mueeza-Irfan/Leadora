@@ -148,6 +148,17 @@ def _to_frontend_lead(record: LeadRecord, index: int) -> FrontendLead:
     )
 
 
+@router.get("", response_model=List[FrontendLead])
+async def list_leads_for_frontend(
+    limit: int = 50,
+    _current_user: Dict[str, Any] = Depends(get_current_user),
+) -> List[FrontendLead]:
+    """Return previously researched leads for the authenticated user."""
+    repo = get_lead_repository()
+    records = repo.list_leads(limit=max(1, min(limit, 200)))
+    return [_to_frontend_lead(record, idx) for idx, record in enumerate(records)]
+
+
 @router.post("/discover", response_model=FrontendDiscoveryResponse)
 async def discover_leads_for_frontend(
     query: FrontendDiscoveryQuery,

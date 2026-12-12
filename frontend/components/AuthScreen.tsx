@@ -1,7 +1,7 @@
 "use client";
 
 import { AuthUser, signinUser, signupUser } from "@/lib/api";
-import { ArrowLeft, ArrowRight, Lock, Mail, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, Sparkles, User } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { LeadoraLogo } from "./LeadoraLogo";
 
@@ -21,8 +21,25 @@ export function AuthScreen({
   const [workspace, setWorkspace] = useState("My Workspace");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSuggestPassword = () => {
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower = "abcdefghijkmnopqrstuvwxyz";
+    const digits = "23456789";
+    const symbols = "!@#$%&*";
+    const all = upper + lower + digits + symbols;
+    const pick = (chars: string) => chars[Math.floor(Math.random() * chars.length)];
+    const chars = [pick(upper), pick(lower), pick(digits), pick(symbols)];
+    for (let i = 0; i < 10; i++) {
+      chars.push(pick(all));
+    }
+    chars.sort(() => Math.random() - 0.5);
+    setPassword(chars.join(""));
+    setShowPassword(true);
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -134,19 +151,41 @@ export function AuthScreen({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Password
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Password
+                </label>
+                {mode === "signup" && (
+                  <button
+                    type="button"
+                    onClick={handleSuggestPassword}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E2BFF] hover:underline"
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    Suggest strong password
+                  </button>
+                )}
+              </div>
               <div className="relative mt-1.5">
                 <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
                   required
+                  minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-9 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
