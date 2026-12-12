@@ -1,3 +1,5 @@
+import asyncio
+import re
 import time
 from typing import Any, Dict, List
 from urllib.parse import urlparse
@@ -22,6 +24,7 @@ from app.schemas.lead import (
     SignalCategory,
 )
 from app.services.llm.analyzer import LeadAnalyzer
+from app.services.olostep.client import OlostepClient
 
 router = APIRouter(prefix="/api/leads", tags=["Frontend API"])
 
@@ -38,6 +41,18 @@ _SIGNAL_MAP = {
 def _extract_domain(website: str) -> str:
     parsed = urlparse(website if "://" in website else f"https://{website}")
     return (parsed.netloc or website).removeprefix("www.")
+
+
+def _extract_contact_email(record: LeadRecord) -> str | None:
+    texts = [record.description or ""]
+    texts.extend(sig.evidence_snippet or "" for sig in record.signals)
+    texts.extend(ev.snippet or "" for ev in getattr(record, "evidence", []))
+    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    for text in texts:
+        for match in re.findall(pattern, text):
+            if not match.lower().endswith((".png", ".jpg", ".jpeg", ".svg", ".webp")):
+                return match
+    return None
 
 
 def _page_title_from_url(url: str, company_name: str) -> str:
@@ -134,6 +149,7 @@ def _to_frontend_lead(record: LeadRecord, index: int) -> FrontendLead:
         id=lead_id,
         companyName=record.company_name,
         domain=domain,
+        contactEmail=_extract_contact_email(record),
         industry=record.industry,
         location=record.location,
         employeeRange="50-250",
@@ -157,6 +173,24 @@ async def list_leads_for_frontend(
     repo = get_lead_repository()
     records = repo.list_leads(limit=max(1, min(limit, 200)))
     return [_to_frontend_lead(record, idx) for idx, record in enumerate(records)]
+
+
+async def _enrich_contact_email(lead: FrontendLead, client: OlostepClient) -> None:
+    if lead.contactEmail or not lead.domain:
+        return
+    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    for path in ("/contact", "/contact-us"):
+        try:
+            res = await client.scrape(f"https://{lead.domain}{path}")
+            content = ""
+            if isinstance(res, dict):
+                content = str(res.get("markdown_content") or res.get("text_content") or res.get("content") or res)
+            for match in re.findall(pattern, content):
+                if not match.lower().endswith((".png", ".jpg", ".jpeg", ".svg", ".webp")):
+                    lead.contactEmail = match
+                    return
+        except Exception:
+            continue
 
 
 @router.post("/discover", response_model=FrontendDiscoveryResponse)
@@ -189,6 +223,9 @@ async def discover_leads_for_frontend(
     repo.save_discovery(internal_req, response)
 
     frontend_leads = [_to_frontend_lead(lead, idx) for idx, lead in enumerate(response.leads)]
+    if not response.mock_mode and frontend_leads:
+        olostep_client = OlostepClient()
+        await asyncio.gather(*[_enrich_contact_email(lead, olostep_client) for lead in frontend_leads])
     elapsed_ms = max(100, int((time.perf_counter() - started) * 1000))
     mode_label = "mock" if response.mock_mode else "live"
 

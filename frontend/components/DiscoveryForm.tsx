@@ -102,7 +102,7 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
   };
 
   return (
-    <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-sm">
+    <section className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#8B5CF6]/20 pb-4">
         <div>
           <div className="flex items-center gap-2">

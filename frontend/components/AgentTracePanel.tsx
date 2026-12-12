@@ -61,7 +61,7 @@ export function AgentTracePanel({
   onViewLeads,
 }: AgentTracePanelProps) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#25164D] bg-[#140A2E] text-slate-100 shadow-lg">
+    <section className="overflow-hidden card-3d rounded-2xl border border-[#25164D] bg-[#140A2E] text-slate-100 shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#25164D] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED]/25 text-[#A78BFA]">

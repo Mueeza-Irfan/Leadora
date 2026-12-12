@@ -90,11 +90,11 @@ export function OverviewView({
         ].map(({ label, value, sub, icon: Icon }) => (
           <div
             key={label}
-            className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]"
+            className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]"
           >
             <div className="flex items-center justify-between text-xs text-slate-500">
               <span>{label}</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]">
                 <Icon className="h-3.5 w-3.5" />
               </span>
             </div>
@@ -109,9 +109,9 @@ export function OverviewView({
       </section>
 
       {/* Banner */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F5F3FF]/40 bg-gradient-to-r from-[#FAF8FF]/50 via-[#FAF8FF] to-[#FAF8FF]/40 p-5 dark:border-[#F5F3FF]/30 dark:from-[#1B1035] dark:via-[#140E29] dark:to-[#1B1035]">
+      <section className="flex flex-wrap items-center justify-between gap-4 card-3d rounded-2xl border border-[#F5F3FF]/40 bg-gradient-to-r from-[#FAF8FF]/50 via-[#FAF8FF] to-[#FAF8FF]/40 p-5 dark:border-[#F5F3FF]/30 dark:from-[#1B1035] dark:via-[#140E29] dark:to-[#1B1035]">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F3FF] text-white">
+          <div className="animate-float flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/20">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
@@ -139,7 +139,7 @@ export function OverviewView({
 
       {/* Recent Research & Pipeline Snapshot */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED] lg:col-span-7">
+        <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530] lg:col-span-7">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Recent research
@@ -182,17 +182,34 @@ export function OverviewView({
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED] lg:col-span-5">
+        <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530] lg:col-span-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             Pipeline snapshot
           </h3>
           <div className="mt-5 flex items-center justify-around gap-4">
-            <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-[10px] border-[#7C3AED] text-center">
-              <span className="text-xl font-extrabold text-slate-900 dark:text-white">
-                {leads.length}
-              </span>
-              <span className="text-[10px] text-slate-400">total leads</span>
-            </div>
+            {(() => {
+              const total = leads.length || 1;
+              const hotEnd = Math.round((hotLeads.length / total) * 100);
+              const warmEnd = hotEnd + Math.round((warmLeads.length / total) * 100);
+              const gradient =
+                leads.length === 0
+                  ? "conic-gradient(#cbd5e1 0% 100%)"
+                  : `conic-gradient(#7C3AED 0% ${hotEnd}%, #F59E0B ${hotEnd}% ${warmEnd}%, #94A3B8 ${warmEnd}% 100%)`;
+
+              return (
+                <div
+                  className="relative flex h-28 w-28 items-center justify-center rounded-full p-2.5 shadow-inner"
+                  style={{ background: gradient }}
+                >
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#FAF8FF] text-center dark:bg-[#1C1530]">
+                    <span className="text-xl font-extrabold text-slate-900 dark:text-white">
+                      {leads.length}
+                    </span>
+                    <span className="text-[10px] text-slate-400">total leads</span>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between gap-6">
@@ -231,7 +248,7 @@ export function OverviewView({
       </section>
 
       {/* Top Opportunities Table */}
-      <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <section className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             Your top opportunities
@@ -285,7 +302,7 @@ export function OverviewView({
                       {lead.signals.slice(0, 2).map((s) => (
                         <span
                           key={s.id}
-                          className="rounded-md bg-[#FAF8FF] px-2 py-0.5 text-[10px] font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                          className="rounded-md bg-[#FAF8FF] px-2 py-0.5 text-[10px] font-medium text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]"
                         >
                           {s.category.replace("_", " ")}
                         </span>

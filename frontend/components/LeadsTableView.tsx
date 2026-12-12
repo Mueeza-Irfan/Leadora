@@ -7,8 +7,10 @@ import {
   Bookmark,
   Clock,
   Download,
+  ExternalLink,
   FileText,
   Flame,
+  Mail,
   Plus,
   Search,
   X,
@@ -114,7 +116,7 @@ export function LeadsTableView({
         ].map(({ label, value, icon: Icon }) => (
           <div
             key={label}
-            className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]"
+            className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]"
           >
             <div className="flex items-center justify-between text-xs text-slate-500">
               <span>{label}</span>
@@ -128,7 +130,7 @@ export function LeadsTableView({
       </section>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-3.5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <div className="flex flex-wrap items-center gap-3 card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-3.5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <div className="relative min-w-[200px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
           <input
@@ -165,7 +167,7 @@ export function LeadsTableView({
 
       {/* Table */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF] p-12 text-center dark:border-slate-700 dark:bg-[#7C3AED]">
+        <div className="card-3d rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF] p-12 text-center dark:border-slate-700 dark:bg-[#1C1530]">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
             No leads yet
           </p>
@@ -182,7 +184,7 @@ export function LeadsTableView({
           </button>
         </div>
       ) : (
-      <div className="overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <div className="overflow-hidden card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
@@ -212,9 +214,20 @@ export function LeadsTableView({
                       <div className="font-semibold text-slate-900 dark:text-white">
                         {lead.companyName}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <a
+                        href={
+                          lead.domain.startsWith("http")
+                            ? lead.domain
+                            : `https://${lead.domain}`
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#7C3AED] hover:underline dark:text-[#A78BFA]"
+                      >
                         {lead.domain}
-                      </div>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
                     </td>
                     <td className="px-4 py-3.5 text-slate-500">
                       {lead.location}
@@ -235,7 +248,7 @@ export function LeadsTableView({
                         {lead.signals.slice(0, 2).map((s) => (
                           <span
                             key={s.id}
-                            className="rounded-md bg-[#FAF8FF] px-2 py-0.5 text-[10px] font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                            className="rounded-md bg-[#FAF8FF] px-2 py-0.5 text-[10px] font-medium text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]"
                           >
                             {s.category.replace("_", " ")}
                           </span>
@@ -283,9 +296,22 @@ export function LeadsTableView({
                           type="button"
                           onClick={() => {
                             setDrawerLead(lead);
+                            setDrawerTab("outreach");
+                          }}
+                          aria-label="Draft outreach email"
+                          title="Draft outreach email"
+                          className="rounded-lg p-1.5 text-slate-400 transition hover:text-[#7C3AED]"
+                        >
+                          <Mail className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDrawerLead(lead);
                             setDrawerTab("evidence");
                           }}
                           aria-label="Inspect lead"
+                          title="Inspect evidence & score"
                           className="rounded-lg p-1.5 text-slate-400 transition hover:text-[#7C3AED]"
                         >
                           <ArrowUpRight className="h-4 w-4" />
@@ -304,7 +330,7 @@ export function LeadsTableView({
       {/* Slide-over Lead Detail Drawer */}
       {drawerLead && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs">
-          <div className="relative h-full w-full max-w-lg overflow-y-auto bg-[#FAF8FF] p-4 dark:bg-[#7C3AED]">
+          <div className="relative h-full w-full max-w-lg overflow-y-auto bg-[#FAF8FF] p-4 dark:bg-[#1C1530]">
             <button
               type="button"
               onClick={() => setDrawerLead(null)}

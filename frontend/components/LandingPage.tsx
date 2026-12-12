@@ -27,9 +27,9 @@ export function LandingPage({
   onOpenAuth,
 }: LandingPageProps) {
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-slate-900 dark:bg-[#7C3AED] dark:text-slate-100">
+    <div className="min-h-screen bg-[#FAF8FF] text-slate-900 dark:bg-[#1C1530] dark:text-slate-100">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#8B5CF6]/20 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#7C3AED]/90">
+      <header className="sticky top-0 z-30 border-b border-[#8B5CF6]/20 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#1C1530]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <LeadoraLogo compact showTagline={false} />
 
@@ -121,82 +121,70 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Floating Opportunity Card */}
+          {/* 3D Floating AI Research Hub */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#8B5CF6]/35/90 bg-[#FAF8FF] p-6 shadow-xl shadow-violet-950/5 dark:border-slate-800 dark:bg-slate-900/90">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
-                  Your Next Opportunity
-                </span>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium normal-case text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                  Live preview
-                </span>
-              </div>
+            <div className="relative mx-auto max-w-md">
+              <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#7C3AED]/20 via-[#8B5CF6]/10 to-emerald-400/15 blur-2xl" />
 
-              <div className="mt-5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 dark:bg-slate-800 dark:text-white">
-                    L
-                  </div>
+              <div className="animate-float card-3d relative rounded-3xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-2xl shadow-[#7C3AED]/15 dark:border-slate-800 dark:bg-slate-900/95">
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="inline-flex items-center gap-1.5 text-[#7C3AED] dark:text-[#A78BFA]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Olostep Live Signal Radar
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold normal-case text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                    Active Agent
+                  </span>
+                </div>
+
+                <div className="mt-5 space-y-2.5">
+                  {[
+                    { step: "Olostep Answers", detail: "Matched 14 ICP companies", pct: "96%" },
+                    { step: "Olostep Maps", detail: "Scanned /careers & /contact", pct: "100%" },
+                    { step: "Olostep Scrapes", detail: "Extracted verified email & quote", pct: "92%" },
+                  ].map((item) => (
+                    <div
+                      key={item.step}
+                      className="flex items-center justify-between card-3d rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/60"
+                    >
+                      <div>
+                        <p className="text-xs font-bold text-slate-900 dark:text-white">
+                          {item.step}
+                        </p>
+                        <p className="text-[11px] text-slate-500">{item.detail}</p>
+                      </div>
+                      <span className="rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7C3AED] dark:text-[#A78BFA]">
+                        {item.pct}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between card-3d rounded-2xl border border-[#8B5CF6]/25 bg-white/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                      Linear
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      linear.app · San Francisco, US
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      Outreach Ready
+                    </p>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      Verified contact + personalized email
                     </p>
                   </div>
-                </div>
-
-                <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-4 border-[#7C3AED] text-center">
-                  <span className="text-base font-extrabold leading-none text-slate-900 dark:text-white">
-                    94
-                  </span>
-                  <span className="text-[9px] font-medium text-slate-400">
-                    /100
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onEnterWorkspace("research")}
+                    className="inline-flex items-center gap-1 rounded-xl bg-[#7C3AED] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6D28D9]"
+                  >
+                    Launch <ArrowRight className="h-3 w-3" />
+                  </button>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#FAF8FF]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#7C3AED] dark:bg-[#F5F3FF]/20 dark:text-[#FAF8FF]">
-                  Hot opportunity
+              <div className="animate-float-delayed mt-3 flex justify-end">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/30 bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#7C3AED] shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-[#A78BFA]">
+                  <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
+                  Explainable Intent Score: 94/100
                 </span>
-                <span className="rounded-full bg-[#FAF8FF] px-2.5 py-0.5 text-xs font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
-                  Hiring
-                </span>
-                <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
-                  New product launch
-                </span>
-              </div>
-
-              <div className="mt-5 rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/45 p-4 dark:border-slate-800 dark:bg-slate-800/50">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  A Reason to Connect
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                  &ldquo;We&apos;re growing our team to help more companies build
-                  better products.&rdquo;
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onEnterWorkspace("leads")}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#7C3AED] hover:underline"
-                >
-                  Linear careers <ArrowUpRight className="h-3 w-3" />
-                </button>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between text-xs text-slate-400">
-                <span>Verified evidence · ready for outreach</span>
-                <button
-                  type="button"
-                  onClick={() => onEnterWorkspace("leads")}
-                  className="inline-flex items-center gap-1 font-semibold text-[#7C3AED] hover:underline"
-                >
-                  Explore lead <ArrowRight className="h-3 w-3" />
-                </button>
               </div>
             </div>
           </div>
@@ -216,32 +204,56 @@ export function LandingPage({
             You bring the vision. Your agent brings the research.
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
                 step: "STEP 01",
                 title: "Describe your ideal customer",
                 desc: "Tell us about your product, your target market, and the signals you care about.",
-                icon: Target,
+                svg: (
+                  <svg viewBox="0 0 80 56" fill="none" className="h-14 w-20">
+                    <rect x="6" y="8" width="68" height="40" rx="8" fill="#F5F3FF" stroke="#8B5CF6" strokeOpacity="0.4" />
+                    <circle cx="28" cy="28" r="10" stroke="#7C3AED" strokeWidth="2" />
+                    <circle cx="28" cy="28" r="4" fill="#7C3AED" />
+                    <rect x="44" y="21" width="22" height="4" rx="2" fill="#A78BFA" />
+                    <rect x="44" y="29" width="16" height="4" rx="2" fill="#C4B5FD" />
+                  </svg>
+                ),
               },
               {
                 step: "STEP 02",
                 title: "Let your agent do the research",
                 desc: "Your agent discovers companies and explores the pages that reveal real context.",
-                icon: Search,
+                svg: (
+                  <svg viewBox="0 0 80 56" fill="none" className="h-14 w-20">
+                    <rect x="6" y="8" width="68" height="40" rx="8" fill="#F5F3FF" stroke="#8B5CF6" strokeOpacity="0.4" />
+                    <circle cx="34" cy="26" r="9" stroke="#7C3AED" strokeWidth="2" />
+                    <path d="M41 33L48 40" stroke="#7C3AED" strokeWidth="2.5" strokeLinecap="round" />
+                    <rect x="50" y="18" width="16" height="4" rx="2" fill="#A78BFA" />
+                    <rect x="50" y="26" width="12" height="4" rx="2" fill="#C4B5FD" />
+                  </svg>
+                ),
               },
               {
                 step: "STEP 03",
                 title: "Make the right connection",
                 desc: "Get scored leads, clear evidence, and personalized emails ready to make your own.",
-                icon: Mail,
+                svg: (
+                  <svg viewBox="0 0 80 56" fill="none" className="h-14 w-20">
+                    <rect x="6" y="8" width="68" height="40" rx="8" fill="#F5F3FF" stroke="#8B5CF6" strokeOpacity="0.4" />
+                    <rect x="18" y="18" width="44" height="22" rx="4" stroke="#7C3AED" strokeWidth="2" fill="#FFFFFF" />
+                    <path d="M20 20L40 31L60 20" stroke="#7C3AED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="58" cy="18" r="5" fill="#10B981" />
+                  </svg>
+                ),
               },
-            ].map(({ step, title, desc, icon: Icon }) => (
-              <div key={step} className="flex flex-col items-center px-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FAF8FF]/70 text-[#F5F3FF] dark:bg-[#F5F3FF]/20 dark:text-[#FAF8FF]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <span className="mt-4 text-[10px] font-bold tracking-widest text-slate-400">
+            ].map(({ step, title, desc, svg }) => (
+              <div
+                key={step}
+                className="flex flex-col items-center card-3d rounded-2xl border border-[#8B5CF6]/25 bg-[#FAF8FF] p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/60"
+              >
+                <div className="mb-2">{svg}</div>
+                <span className="mt-2 text-[10px] font-bold tracking-widest text-[#7C3AED] dark:text-[#A78BFA]">
                   {step}
                 </span>
                 <h3 className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
@@ -304,9 +316,9 @@ export function LandingPage({
             ].map(({ title, desc, icon: Icon }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-[#8B5CF6]/30 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="card-3d rounded-2xl border border-[#8B5CF6]/30 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <h3 className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
@@ -335,6 +347,25 @@ export function LandingPage({
               Company discovery, location intelligence, website scraping, and
               deep page research — connected into one thoughtful workflow.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Real-time Web Data", "Verified Citations", "AI Extraction"].map(
+                (tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#8B5CF6]/30 bg-[#F5F3FF] px-3 py-1 text-[11px] font-medium text-[#7C3AED] dark:border-slate-700 dark:bg-slate-800 dark:text-[#A78BFA]"
+                  >
+                    {tag}
+                  </span>
+                )
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => onEnterWorkspace("research")}
+              className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#7C3AED] hover:underline dark:text-[#A78BFA]"
+            >
+              Try Olostep research live <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -362,9 +393,9 @@ export function LandingPage({
             ].map(({ name, desc, icon: Icon }) => (
               <div
                 key={name}
-                className="flex items-start gap-3 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="flex items-start gap-3 card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>

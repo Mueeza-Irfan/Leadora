@@ -36,7 +36,7 @@ export function SearchHistoryView({
       </div>
 
       {history.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF] p-12 text-center dark:border-slate-700 dark:bg-[#7C3AED]">
+        <div className="card-3d rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF] p-12 text-center dark:border-slate-700 dark:bg-[#1C1530]">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
             No search history yet
           </p>
@@ -45,7 +45,7 @@ export function SearchHistoryView({
           </p>
         </div>
       ) : (
-      <div className="overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <div className="overflow-hidden card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-[#8B5CF6]/20 text-[11px] text-slate-400 dark:border-slate-800">
@@ -108,7 +108,7 @@ export function SettingsView({
         </p>
       </div>
 
-      <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <section className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <h2 className="text-sm font-bold text-slate-900 dark:text-white">
           Your profile
         </h2>
@@ -137,7 +137,7 @@ export function SettingsView({
         </div>
       </section>
 
-      <section className="flex items-center justify-between rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <section className="flex items-center justify-between card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <div>
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             Appearance
@@ -165,7 +165,7 @@ export function SettingsView({
         </button>
       </section>
 
-      <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+      <section className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -246,7 +246,7 @@ export function HelpView({
         {cards.map((c) => (
           <div
             key={c.title}
-            className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]"
+            className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               {c.title}
