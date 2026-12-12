@@ -30,7 +30,7 @@ class Settings(BaseSettings):
 
     # Credit-saving guardrails (for 5,000 credit hackathon budget)
     OLOSTEP_MOCK_MODE: bool = True
-    OLOSTEP_MAX_CREDITS_PER_RUN: int = 25
+    OLOSTEP_MAX_CREDITS_PER_RUN: int = 60
     OLOSTEP_MAX_SCRAPES_PER_COMPANY: int = 3
     OLOSTEP_MAX_CRAWL_PAGES: int = 5
     OLOSTEP_CACHE_TTL_HOURS: int = 24

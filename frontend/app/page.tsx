@@ -54,6 +54,9 @@ export default function HomePage() {
   const [isDiscovering, setIsDiscovering] = useState(false);
   const [hasCompletedRun, setHasCompletedRun] = useState(false);
   const [searchesCount, setSearchesCount] = useState(0);
+  const [searchHistory, setSearchHistory] = useState<
+    { query: string; industry: string; location: string; count: number; date: string }[]
+  >([]);
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
@@ -123,6 +126,16 @@ export default function HomePage() {
       });
       setHasCompletedRun(true);
       setSearchesCount((c) => c + 1);
+      setSearchHistory((prev) => [
+        {
+          query: query.icpDescription || query.industry,
+          industry: query.industry || "B2B",
+          location: query.location || "Global",
+          count: result.leads.length,
+          date: "Just now",
+        },
+        ...prev,
+      ]);
     } finally {
       setIsDiscovering(false);
     }
@@ -394,7 +407,7 @@ export default function HomePage() {
 
           {activeTab === "history" && (
             <SearchHistoryView
-              history={[]}
+              history={searchHistory}
               onNewResearch={() => setActiveTab("research")}
               onOpenLeads={() => setActiveTab("leads")}
             />
