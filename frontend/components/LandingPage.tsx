@@ -27,23 +27,23 @@ export function LandingPage({
   onOpenAuth,
 }: LandingPageProps) {
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0B0D14] dark:text-slate-100">
+    <div className="min-h-screen bg-[#FAF8FF] text-slate-900 dark:bg-[#7C3AED] dark:text-slate-100">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0B0D14]/90">
+      <header className="sticky top-0 z-30 border-b border-[#8B5CF6]/20 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#7C3AED]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <LeadoraLogo compact showTagline={false} />
 
           <nav className="hidden items-center gap-7 text-xs font-medium text-slate-600 dark:text-slate-300 md:flex">
-            <a href="#how-it-works" className="transition hover:text-[#5E2BFF]">
+            <a href="#how-it-works" className="transition hover:text-[#7C3AED]">
               How it works
             </a>
-            <a href="#why-leadora" className="transition hover:text-[#5E2BFF]">
+            <a href="#why-leadora" className="transition hover:text-[#7C3AED]">
               Why Leadora
             </a>
             <button
               type="button"
               onClick={() => onEnterWorkspace("overview")}
-              className="transition hover:text-[#5E2BFF]"
+              className="transition hover:text-[#7C3AED]"
             >
               Explore demo
             </button>
@@ -53,14 +53,14 @@ export function LandingPage({
             <button
               type="button"
               onClick={() => onOpenAuth("signin")}
-              className="text-xs font-semibold text-slate-700 transition hover:text-[#5E2BFF] dark:text-slate-300"
+              className="text-xs font-semibold text-slate-700 transition hover:text-[#7C3AED] dark:text-slate-300"
             >
               Sign in
             </button>
             <button
               type="button"
               onClick={() => onOpenAuth("signup")}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#5E2BFF] px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-[#7C3AED]/25 transition hover:bg-[#8B5CF6]"
             >
               Get started
               <ArrowRight className="h-3.5 w-3.5" />
@@ -70,18 +70,18 @@ export function LandingPage({
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50/70 via-white to-white py-16 dark:border-slate-800/70 dark:from-[#120D24] dark:via-[#0B0D14] dark:to-[#0B0D14] sm:py-24">
+      <section className="relative overflow-hidden border-b border-[#8B5CF6]/20 bg-gradient-to-b from-slate-50/70 via-white to-white py-16 dark:border-slate-800/70 dark:from-[#120D24] dark:via-[#7C3AED] dark:to-[#7C3AED] sm:py-24">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-semibold text-[#5E2BFF] dark:border-violet-800/60 dark:bg-violet-950/50 dark:text-violet-300">
-              <Sparkles className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F3FF]/50 bg-[#FAF8FF]/60 px-3 py-1 text-[11px] font-semibold text-[#7C3AED] dark:border-[#F5F3FF]/40 dark:bg-[#F5F3FF]/15 dark:text-[#FAF8FF]">
+              <Sparkles className="h-3 w-3 text-[#F5F3FF]" />
               Your AI-powered B2B research partner
             </span>
 
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
               Leadora.
               <span className="block">Find smarter.</span>
-              <span className="block text-[#5E2BFF]">Connect better.</span>
+              <span className="block text-[#7C3AED]">Connect better.</span>
             </h1>
 
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
@@ -94,7 +94,7 @@ export function LandingPage({
               <button
                 type="button"
                 onClick={() => onEnterWorkspace("research")}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#5E2BFF] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#7C3AED]/25 transition hover:bg-[#8B5CF6]"
               >
                 Find your next customer
                 <ArrowRight className="h-4 w-4" />
@@ -102,7 +102,7 @@ export function LandingPage({
               <button
                 type="button"
                 onClick={() => onEnterWorkspace("overview")}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-[#FAF8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Explore live demo
                 <ArrowUpRight className="h-4 w-4" />
@@ -123,10 +123,10 @@ export function LandingPage({
 
           {/* Floating Opportunity Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-violet-950/5 dark:border-slate-800 dark:bg-slate-900/90">
+            <div className="rounded-3xl border border-[#8B5CF6]/35/90 bg-[#FAF8FF] p-6 shadow-xl shadow-violet-950/5 dark:border-slate-800 dark:bg-slate-900/90">
               <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#5E2BFF]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
                   Your Next Opportunity
                 </span>
                 <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium normal-case text-slate-500 dark:bg-slate-800 dark:text-slate-400">
@@ -149,7 +149,7 @@ export function LandingPage({
                   </div>
                 </div>
 
-                <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-4 border-[#5E2BFF] text-center">
+                <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-4 border-[#7C3AED] text-center">
                   <span className="text-base font-extrabold leading-none text-slate-900 dark:text-white">
                     94
                   </span>
@@ -160,10 +160,10 @@ export function LandingPage({
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <span className="rounded-full bg-[#FAF8FF]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#7C3AED] dark:bg-[#F5F3FF]/20 dark:text-[#FAF8FF]">
                   Hot opportunity
                 </span>
-                <span className="rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-medium text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                <span className="rounded-full bg-[#FAF8FF] px-2.5 py-0.5 text-xs font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
                   Hiring
                 </span>
                 <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
@@ -171,7 +171,7 @@ export function LandingPage({
                 </span>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+              <div className="mt-5 rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/45 p-4 dark:border-slate-800 dark:bg-slate-800/50">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   A Reason to Connect
                 </p>
@@ -182,7 +182,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={() => onEnterWorkspace("leads")}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#5E2BFF] hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#7C3AED] hover:underline"
                 >
                   Linear careers <ArrowUpRight className="h-3 w-3" />
                 </button>
@@ -193,7 +193,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={() => onEnterWorkspace("leads")}
-                  className="inline-flex items-center gap-1 font-semibold text-[#5E2BFF] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#7C3AED] hover:underline"
                 >
                   Explore lead <ArrowRight className="h-3 w-3" />
                 </button>
@@ -206,7 +206,7 @@ export function LandingPage({
       {/* Three Steps */}
       <section id="how-it-works" className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5E2BFF]">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#7C3AED]">
             From Context to Connection
           </p>
           <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
@@ -238,7 +238,7 @@ export function LandingPage({
               },
             ].map(({ step, title, desc, icon: Icon }) => (
               <div key={step} className="flex flex-col items-center px-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FAF8FF]/70 text-[#F5F3FF] dark:bg-[#F5F3FF]/20 dark:text-[#FAF8FF]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <span className="mt-4 text-[10px] font-bold tracking-widest text-slate-400">
@@ -259,10 +259,10 @@ export function LandingPage({
       {/* Why Leadora */}
       <section
         id="why-leadora"
-        className="border-y border-slate-100 bg-slate-50/70 py-16 dark:border-slate-800 dark:bg-slate-900/40 sm:py-20"
+        className="border-y border-[#8B5CF6]/20 bg-[#F5F3FF]/35 py-16 dark:border-slate-800 dark:bg-slate-900/40 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5E2BFF]">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#7C3AED]">
             A Little Intelligence Goes a Long Way
           </p>
           <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
@@ -304,9 +304,9 @@ export function LandingPage({
             ].map(({ title, desc, icon: Icon }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-2xl border border-[#8B5CF6]/30 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <h3 className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
@@ -362,9 +362,9 @@ export function LandingPage({
             ].map(({ name, desc, icon: Icon }) => (
               <div
                 key={name}
-                className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="flex items-start gap-3 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
@@ -380,9 +380,9 @@ export function LandingPage({
       </section>
 
       {/* Bottom CTA */}
-      <section className="border-t border-slate-100 bg-slate-50/70 py-16 text-center dark:border-slate-800 dark:bg-slate-900/40">
+      <section className="border-t border-[#8B5CF6]/20 bg-[#F5F3FF]/35 py-16 text-center dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto max-w-2xl px-4">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5E2BFF]">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#7C3AED]">
             From Research to Real Connections
           </p>
           <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
@@ -394,7 +394,7 @@ export function LandingPage({
           <button
             type="button"
             onClick={() => onOpenAuth("signup")}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#5E2BFF] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#7C3AED]/25 transition hover:bg-[#8B5CF6]"
           >
             Start with Leadora
             <ArrowRight className="h-4 w-4" />
@@ -403,7 +403,7 @@ export function LandingPage({
       </section>
 
       {/* Clean Footer (No Lovable Badge) */}
-      <footer className="border-t border-slate-100 py-6 dark:border-slate-800">
+      <footer className="border-t border-[#8B5CF6]/20 py-6 dark:border-slate-800">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
           <LeadoraLogo compact showTagline={false} />
           <p>© 2026 Leadora. Find smarter. Connect better.</p>

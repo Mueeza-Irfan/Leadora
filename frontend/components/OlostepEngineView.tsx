@@ -46,7 +46,7 @@ const OLOSTEP_MODULES = [
     endpoint: "POST /v1/crawls",
     role: "Walks multi-page company websites to uncover hiring, expansion, and tech-adoption signals.",
     icon: Network,
-    accent: "text-violet-600 bg-violet-50 border-violet-200",
+    accent: "text-violet-600 bg-[#FAF8FF] border-[#F5F3FF]/60",
   },
 ];
 
@@ -63,7 +63,7 @@ export function OlostepEngineView({
     <div className="space-y-6">
       {/* Connection Summary */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
               FastAPI Backend
@@ -85,7 +85,7 @@ export function OlostepEngineView({
           <p className="mt-1 font-mono text-[11px] text-slate-500">{apiUrl}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
               Verified Web Sources
@@ -100,7 +100,7 @@ export function OlostepEngineView({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
               Signals Extracted
@@ -117,8 +117,8 @@ export function OlostepEngineView({
       </section>
 
       {/* 4 Olostep Capabilities */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="border-b border-slate-100 pb-4">
+      <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-xs">
+        <div className="border-b border-[#8B5CF6]/20 pb-4">
           <h2 className="text-base font-bold text-slate-900">
             Olostep v1 Research Architecture
           </h2>
@@ -134,7 +134,7 @@ export function OlostepEngineView({
             return (
               <div
                 key={mod.name}
-                className="rounded-xl border border-slate-200 bg-slate-50/50 p-4"
+                className="rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -188,7 +188,7 @@ export function OlostepEngineView({
             </p>
           </div>
           <div className="rounded-xl border border-[#2C1B5B] bg-[#1B0F3B] p-3">
-            <code className="font-mono text-xs font-semibold text-violet-300">
+            <code className="font-mono text-xs font-semibold text-[#F5F3FF]">
               POST /api/leads/{"{id}"}/outreach
             </code>
             <p className="mt-1 text-[11px] text-violet-200/70">

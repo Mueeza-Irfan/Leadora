@@ -45,8 +45,8 @@ export function LeadCard({
       onClick={onSelect}
       className={`group cursor-pointer rounded-2xl border p-4 transition-all ${
         isSelected
-          ? "border-[#5E2BFF] bg-violet-50/40 shadow-md ring-2 ring-violet-100"
-          : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm"
+          ? "border-[#7C3AED] bg-[#FAF8FF]/40 shadow-md ring-2 ring-violet-100"
+          : "border-[#8B5CF6]/35 bg-[#FAF8FF] hover:border-slate-300 hover:shadow-sm"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -123,7 +123,7 @@ export function LeadCard({
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+      <div className="mt-4 flex items-center justify-between border-t border-[#8B5CF6]/20 pt-3">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
           <SearchCheck className="h-3.5 w-3.5 text-emerald-600" />
           {lead.evidence.length} verified{" "}
@@ -137,7 +137,7 @@ export function LeadCard({
               e.stopPropagation();
               onSelect();
             }}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="rounded-lg border border-[#8B5CF6]/35 bg-[#FAF8FF] px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-[#FAF8FF]"
           >
             Inspect Evidence
           </button>
@@ -147,7 +147,7 @@ export function LeadCard({
               e.stopPropagation();
               onOpenOutreach();
             }}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#140A2E] px-2.5 py-1 text-xs font-medium text-white transition hover:bg-[#5E2BFF]"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#140A2E] px-2.5 py-1 text-xs font-medium text-white transition hover:bg-[#7C3AED]"
           >
             <Mail className="h-3 w-3" />
             Outreach

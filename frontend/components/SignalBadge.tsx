@@ -31,7 +31,7 @@ const SIGNAL_STYLES: Record<
   },
   tech_adoption: {
     label: "Tech Adoption",
-    classes: "bg-violet-50 text-violet-700 border-violet-200",
+    classes: "bg-[#FAF8FF] text-violet-700 border-[#F5F3FF]/60",
     icon: Cpu,
   },
 };
@@ -52,7 +52,7 @@ const OLOSTEP_STYLES: Record<
   },
   Scrapes: {
     label: "Olostep Scrapes",
-    classes: "bg-slate-100 text-slate-700 border-slate-200",
+    classes: "bg-slate-100 text-slate-700 border-[#8B5CF6]/35",
     icon: FileSearch,
   },
   Crawls: {

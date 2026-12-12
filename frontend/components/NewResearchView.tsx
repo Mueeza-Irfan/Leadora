@@ -29,7 +29,7 @@ const SIGNAL_CHECKBOXES: { id: SignalCategory; label: string }[] = [
 const AGENT_PIPELINE = [
   { badge: "Maps", label: "Finding companies in target location", bg: "bg-emerald-50 text-emerald-700" },
   { badge: "Answers", label: "Shortlisting prospects matching your ICP", bg: "bg-sky-50 text-sky-700" },
-  { badge: "Scrapes", label: "Extracting company homepages & news", bg: "bg-violet-50 text-[#5E2BFF]" },
+  { badge: "Scrapes", label: "Extracting company homepages & news", bg: "bg-[#FAF8FF] text-[#7C3AED]" },
   { badge: "Crawls", label: "Researching /careers & /changelog pages", bg: "bg-teal-50 text-teal-700" },
   { badge: "Signals", label: "Detecting live buying signals", bg: "bg-amber-50 text-amber-700" },
   { badge: "Scores", label: "Calculating explainable intent scores", bg: "bg-indigo-50 text-indigo-700" },
@@ -42,11 +42,9 @@ export function NewResearchView({
   hasCompletedRun,
   onViewResults,
 }: NewResearchViewProps) {
-  const [icpDescription, setIcpDescription] = useState(
-    "We help B2B SaaS teams automate outbound account research and turn live buying signals into qualified pipeline."
-  );
-  const [industry, setIndustry] = useState("B2B SaaS");
-  const [location, setLocation] = useState("United States");
+  const [icpDescription, setIcpDescription] = useState("");
+  const [industry, setIndustry] = useState("");
+  const [location, setLocation] = useState("");
   const [companySize, setCompanySize] = useState("Any company size");
   const [signalFocus, setSignalFocus] = useState<SignalCategory[]>([
     "hiring",
@@ -100,7 +98,7 @@ export function NewResearchView({
         {/* Left Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#11131C] lg:col-span-7"
+          className="space-y-4 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED] lg:col-span-7"
         >
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -120,7 +118,7 @@ export function NewResearchView({
               value={icpDescription}
               onChange={(e) => setIcpDescription(e.target.value)}
               placeholder="e.g. We help B2B SaaS teams organize customer feedback..."
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 p-3 text-xs text-slate-900 outline-none focus:border-[#7C3AED] focus:bg-[#FAF8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
           </div>
 
@@ -133,7 +131,8 @@ export function NewResearchView({
                 type="text"
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                placeholder="e.g. B2B SaaS, FinTech, HealthTech"
+                className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -144,7 +143,8 @@ export function NewResearchView({
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                placeholder="e.g. United States, Austin TX, Europe"
+                className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -157,7 +157,7 @@ export function NewResearchView({
             <select
               value={companySize}
               onChange={(e) => setCompanySize(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             >
               <option>Any company size</option>
               <option>10-50 employees</option>
@@ -180,8 +180,8 @@ export function NewResearchView({
                     onClick={() => toggleSignal(id)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                       active
-                        ? "border-[#5E2BFF] bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300"
-                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                        ? "border-[#7C3AED] bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                        : "border-[#8B5CF6]/35 bg-[#FAF8FF] text-slate-600 hover:bg-[#FAF8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                     }`}
                   >
                     {label}
@@ -203,8 +203,8 @@ export function NewResearchView({
                   onClick={() => setMaxLeads(num)}
                   className={`rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${
                     maxLeads === num
-                      ? "border-[#5E2BFF] bg-[#5E2BFF] text-white"
-                      : "border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      ? "border-[#7C3AED] bg-[#7C3AED] text-white"
+                      : "border-[#8B5CF6]/35 bg-[#FAF8FF] text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                   }`}
                 >
                   {num}
@@ -217,7 +217,7 @@ export function NewResearchView({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#5E2BFF] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4F1CE6] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#8B5CF6] disabled:opacity-60"
             >
               {isLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -231,9 +231,9 @@ export function NewResearchView({
               type="button"
               onClick={handleSampleSearch}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-[#FAF8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#5E2BFF]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
               Try sample search
             </button>
           </div>
@@ -241,9 +241,9 @@ export function NewResearchView({
 
         {/* Right: Your Agent at Work */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#11131C]">
+          <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#5E2BFF]" />
+              <Sparkles className="h-4 w-4 text-[#7C3AED]" />
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Your agent at work
               </h3>
@@ -264,7 +264,7 @@ export function NewResearchView({
                 >
                   <div className="flex items-center gap-2.5">
                     {isLoading ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#5E2BFF]" />
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7C3AED]" />
                     ) : hasCompletedRun ? (
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                     ) : (
@@ -287,24 +287,24 @@ export function NewResearchView({
               <button
                 type="button"
                 onClick={onViewResults}
-                className="mt-4 w-full rounded-xl bg-[#5E2BFF] py-2 text-xs font-semibold text-white transition hover:bg-[#4F1CE6]"
+                className="mt-4 w-full rounded-xl bg-[#7C3AED] py-2 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]"
               >
                 View Scored Leads
               </button>
             )}
 
-            <p className="mt-4 border-t border-slate-100 pt-3 text-center text-[11px] text-slate-400 dark:border-slate-800">
+            <p className="mt-4 border-t border-[#8B5CF6]/20 pt-3 text-center text-[11px] text-slate-400 dark:border-slate-800">
               Powered by <strong className="text-slate-600 dark:text-slate-300">Olostep</strong>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#11131C]">
+          <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
             <h3 className="text-xs font-bold text-slate-900 dark:text-white">
               Intelligence you can trust.
             </h3>
             <div className="mt-3 space-y-3 text-xs">
               <div className="flex items-start gap-2.5">
-                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#5E2BFF]" />
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
                 <div>
                   <p className="font-semibold text-slate-800 dark:text-slate-200">
                     Real companies, real context
@@ -315,7 +315,7 @@ export function NewResearchView({
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#5E2BFF]" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
                 <div>
                   <p className="font-semibold text-slate-800 dark:text-slate-200">
                     Evidence, not guesswork
@@ -326,7 +326,7 @@ export function NewResearchView({
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <FileSearch className="mt-0.5 h-4 w-4 shrink-0 text-[#5E2BFF]" />
+                <FileSearch className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
                 <div>
                   <p className="font-semibold text-slate-800 dark:text-slate-200">
                     A reason behind every score

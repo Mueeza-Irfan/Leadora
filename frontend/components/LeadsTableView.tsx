@@ -88,7 +88,7 @@ export function LeadsTableView({
             type="button"
             onClick={() => exportLeadsToCsv(filtered)}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#FAF8FF] disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -96,7 +96,7 @@ export function LeadsTableView({
           <button
             type="button"
             onClick={onNewResearch}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#5E2BFF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4F1CE6]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#8B5CF6]"
           >
             <Plus className="h-3.5 w-3.5" />
             New Research
@@ -114,11 +114,11 @@ export function LeadsTableView({
         ].map(({ label, value, icon: Icon }) => (
           <div
             key={label}
-            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#11131C]"
+            className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]"
           >
             <div className="flex items-center justify-between text-xs text-slate-500">
               <span>{label}</span>
-              <Icon className="h-4 w-4 text-[#5E2BFF]" />
+              <Icon className="h-4 w-4 text-[#7C3AED]" />
             </div>
             <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
               {value}
@@ -128,7 +128,7 @@ export function LeadsTableView({
       </section>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-[#11131C]">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-3.5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
         <div className="relative min-w-[200px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
           <input
@@ -136,14 +136,14 @@ export function LeadsTableView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search companies..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-900 outline-none focus:border-[#5E2BFF] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] py-1.5 pl-8 pr-3 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
         <select
           value={scoreFilter}
           onChange={(e) => setScoreFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-1.5 text-xs font-medium text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
           <option value="all">All scores</option>
           <option value="hot">Hot (80+)</option>
@@ -153,7 +153,7 @@ export function LeadsTableView({
         <select
           value={signalFilter}
           onChange={(e) => setSignalFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-1.5 text-xs font-medium text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
           <option value="all">All signals</option>
           <option value="hiring">Hiring</option>
@@ -164,11 +164,29 @@ export function LeadsTableView({
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-[#11131C]">
+      {filtered.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF] p-12 text-center dark:border-slate-700 dark:bg-[#7C3AED]">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            No leads yet
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            Run a new research to discover and score B2B prospects with Olostep.
+          </p>
+          <button
+            type="button"
+            onClick={onNewResearch}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            New Research
+          </button>
+        </div>
+      ) : (
+      <div className="overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
+              <tr className="border-b border-[#8B5CF6]/20 bg-[#F5F3FF]/35 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
                 <th className="px-4 py-3 font-semibold">Company</th>
                 <th className="px-4 py-3 font-semibold">Location</th>
                 <th className="px-4 py-3 font-semibold">Lead score</th>
@@ -188,7 +206,7 @@ export function LeadsTableView({
                       setDrawerLead(lead);
                       setDrawerTab("evidence");
                     }}
-                    className="cursor-pointer transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                    className="cursor-pointer transition hover:bg-[#F5F3FF]/45 dark:hover:bg-slate-800/40"
                   >
                     <td className="px-4 py-3.5">
                       <div className="font-semibold text-slate-900 dark:text-white">
@@ -217,7 +235,7 @@ export function LeadsTableView({
                         {lead.signals.slice(0, 2).map((s) => (
                           <span
                             key={s.id}
-                            className="rounded-md bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300"
+                            className="rounded-md bg-[#FAF8FF] px-2 py-0.5 text-[10px] font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
                           >
                             {s.category.replace("_", " ")}
                           </span>
@@ -233,7 +251,7 @@ export function LeadsTableView({
                         onChange={(e) =>
                           onChangeStatus(lead.id, e.target.value)
                         }
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        className="rounded-lg border border-[#8B5CF6]/35 bg-[#FAF8FF] px-2 py-1 text-[11px] font-medium text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                       >
                         <option>New</option>
                         <option>Contacted</option>
@@ -251,7 +269,7 @@ export function LeadsTableView({
                           aria-label="Bookmark lead"
                           className={`rounded-lg p-1.5 transition ${
                             isSaved
-                              ? "text-[#5E2BFF]"
+                              ? "text-[#7C3AED]"
                               : "text-slate-400 hover:text-slate-700"
                           }`}
                         >
@@ -268,7 +286,7 @@ export function LeadsTableView({
                             setDrawerTab("evidence");
                           }}
                           aria-label="Inspect lead"
-                          className="rounded-lg p-1.5 text-slate-400 transition hover:text-[#5E2BFF]"
+                          className="rounded-lg p-1.5 text-slate-400 transition hover:text-[#7C3AED]"
                         >
                           <ArrowUpRight className="h-4 w-4" />
                         </button>
@@ -281,15 +299,16 @@ export function LeadsTableView({
           </table>
         </div>
       </div>
+      )}
 
       {/* Slide-over Lead Detail Drawer */}
       {drawerLead && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs">
-          <div className="relative h-full w-full max-w-lg overflow-y-auto bg-slate-50 p-4 dark:bg-[#0B0D14]">
+          <div className="relative h-full w-full max-w-lg overflow-y-auto bg-[#FAF8FF] p-4 dark:bg-[#7C3AED]">
             <button
               type="button"
               onClick={() => setDrawerLead(null)}
-              className="mb-3 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              className="mb-3 inline-flex items-center gap-1 rounded-lg border border-[#8B5CF6]/35 bg-[#FAF8FF] px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
             >
               <X className="h-3.5 w-3.5" />
               Close

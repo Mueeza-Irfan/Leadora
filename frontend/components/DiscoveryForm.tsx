@@ -102,11 +102,11 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#8B5CF6]/20 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#5E2BFF] text-white">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED] text-white">
               <Sparkles className="h-4 w-4" />
             </span>
             <h2 className="text-base font-semibold text-slate-900">
@@ -128,7 +128,7 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
               key={preset.label}
               type="button"
               onClick={() => applyPreset(preset)}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              className="rounded-lg border border-[#8B5CF6]/35 bg-[#FAF8FF] px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
             >
               {preset.label}
             </button>
@@ -153,7 +153,7 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
                 placeholder="e.g. B2B SaaS, FinTech, HealthTech"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                className="w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-[#FAF8FF] focus:ring-2 focus:ring-indigo-100"
               />
             </div>
           </div>
@@ -173,7 +173,7 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Any location (e.g. Austin, NY, UK)"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+                className="w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-[#FAF8FF] focus:ring-2 focus:ring-indigo-100"
               />
             </div>
           </div>
@@ -189,7 +189,7 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
               id="maxLeads"
               value={maxLeads}
               onChange={(e) => setMaxLeads(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+              className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-[#FAF8FF] focus:ring-2 focus:ring-indigo-100"
             >
               <option value={5}>Top 5 leads</option>
               <option value={10}>Top 10 leads</option>
@@ -211,7 +211,7 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
             value={icpDescription}
             onChange={(e) => setIcpDescription(e.target.value)}
             placeholder="Describe who you sell to, company size, and what problem they have..."
-            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+            className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-[#FAF8FF] focus:ring-2 focus:ring-indigo-100"
           />
         </div>
 
@@ -229,8 +229,8 @@ export function DiscoveryForm({ onDiscover, isLoading }: DiscoveryFormProps) {
                   onClick={() => toggleSignal(id)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
                     active
-                      ? "border-[#5E2BFF] bg-[#5E2BFF] text-white shadow-xs"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                      ? "border-[#7C3AED] bg-[#7C3AED] text-white shadow-xs"
+                      : "border-[#8B5CF6]/35 bg-[#FAF8FF] text-slate-600 hover:border-slate-300 hover:bg-[#FAF8FF]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />

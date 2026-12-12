@@ -16,7 +16,6 @@ import {
   WorkspaceTab,
 } from "@/components/WorkspaceSidebar";
 import { checkBackendHealth, discoverLeads } from "@/lib/api";
-import { DEMO_LEADS } from "@/lib/mockData";
 import { DiscoveryQuery, Lead, OutreachEmail } from "@/lib/types";
 import { Bell, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -37,12 +36,16 @@ export default function HomePage() {
   >("landing");
   const [userInitial, setUserInitial] = useState("M");
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("overview");
-  const [leads, setLeads] = useState<Lead[]>(DEMO_LEADS);
-  const [savedIds, setSavedIds] = useState<string[]>([DEMO_LEADS[0]?.id ?? ""]);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
   const [statuses, setStatuses] = useState<Record<string, string>>({});
   const [isDiscovering, setIsDiscovering] = useState(false);
   const [hasCompletedRun, setHasCompletedRun] = useState(false);
-  const [searchesCount, setSearchesCount] = useState(3);
+  const [researchError, setResearchError] = useState<string | null>(null);
+  const [searchesCount, setSearchesCount] = useState(0);
+  const [history, setHistory] = useState<
+    { query: string; industry: string; location: string; count: number; date: string }[]
+  >([]);
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const { theme, toggleTheme } = useTheme();
 
@@ -59,11 +62,31 @@ export default function HomePage() {
 
   const handleRunResearch = async (query: DiscoveryQuery) => {
     setIsDiscovering(true);
+    setResearchError(null);
     try {
       const result = await discoverLeads(query);
       setLeads(result.leads);
       setHasCompletedRun(true);
       setSearchesCount((c) => c + 1);
+      setHistory((prev) => [
+        {
+          query: query.icpDescription || `${query.industry} in ${query.location}`,
+          industry: query.industry || "General",
+          location: query.location || "Global",
+          count: result.leads.length,
+          date: new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+          }),
+        },
+        ...prev,
+      ]);
+    } catch (err) {
+      setResearchError(
+        err instanceof Error
+          ? err.message
+          : "Unable to reach backend API. Start FastAPI on http://localhost:8000."
+      );
     } finally {
       setIsDiscovering(false);
     }
@@ -111,7 +134,7 @@ export default function HomePage() {
   const savedLeads = leads.filter((l) => savedIds.includes(l.id));
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-[#0B0D14] dark:text-slate-100 lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#FAF8FF] text-slate-900 dark:bg-[#7C3AED] dark:text-slate-100 lg:flex-row">
       <WorkspaceSidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -123,7 +146,7 @@ export default function HomePage() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Workspace Bar */}
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#11131C]/90">
+        <header className="sticky top-0 z-20 border-b border-[#8B5CF6]/35 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#7C3AED]/90">
           <div className="flex items-center justify-between px-5 py-3 sm:px-8">
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <span>Workspace</span>
@@ -160,7 +183,7 @@ export default function HomePage() {
                 <Bell className="h-4 w-4" />
               </button>
 
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-100 text-xs font-bold text-[#5E2BFF] dark:bg-violet-950 dark:text-violet-300">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8FF] text-xs font-bold text-[#7C3AED] dark:bg-[#7C3AED]/30 dark:text-[#F5F3FF]">
                 {userInitial}
               </div>
             </div>
@@ -179,12 +202,19 @@ export default function HomePage() {
           )}
 
           {activeTab === "research" && (
-            <NewResearchView
-              onRunResearch={handleRunResearch}
-              isLoading={isDiscovering}
-              hasCompletedRun={hasCompletedRun}
-              onViewResults={() => setActiveTab("leads")}
-            />
+            <div className="space-y-4">
+              {researchError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+                  {researchError}
+                </div>
+              )}
+              <NewResearchView
+                onRunResearch={handleRunResearch}
+                isLoading={isDiscovering}
+                hasCompletedRun={hasCompletedRun}
+                onViewResults={() => setActiveTab("leads")}
+              />
+            </div>
           )}
 
           {activeTab === "leads" && (
@@ -217,6 +247,7 @@ export default function HomePage() {
 
           {activeTab === "history" && (
             <SearchHistoryView
+              history={history}
               onNewResearch={() => setActiveTab("research")}
               onOpenLeads={() => setActiveTab("leads")}
             />
@@ -235,7 +266,7 @@ export default function HomePage() {
           )}
         </main>
 
-        <footer className="border-t border-slate-200 px-5 py-4 text-[11px] text-slate-400 dark:border-slate-800 sm:px-8">
+        <footer className="border-t border-[#8B5CF6]/35 px-5 py-4 text-[11px] text-slate-400 dark:border-slate-800 sm:px-8">
           © 2026 Leadora. Find smarter. Connect better.
         </footer>
       </div>

@@ -53,7 +53,7 @@ export function OverviewView({
         <button
           type="button"
           onClick={onNewResearch}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#5E2BFF] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4F1CE6]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#8B5CF6]"
         >
           <Plus className="h-3.5 w-3.5" />
           New Research
@@ -90,11 +90,11 @@ export function OverviewView({
         ].map(({ label, value, sub, icon: Icon }) => (
           <div
             key={label}
-            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#11131C]"
+            className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]"
           >
             <div className="flex items-center justify-between text-xs text-slate-500">
               <span>{label}</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
                 <Icon className="h-3.5 w-3.5" />
               </span>
             </div>
@@ -109,13 +109,13 @@ export function OverviewView({
       </section>
 
       {/* Banner */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-violet-200/80 bg-gradient-to-r from-violet-50 via-white to-violet-50/50 p-5 dark:border-violet-900/50 dark:from-[#1B1035] dark:via-[#140E29] dark:to-[#1B1035]">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F5F3FF]/40 bg-gradient-to-r from-[#FAF8FF]/50 via-[#FAF8FF] to-[#FAF8FF]/40 p-5 dark:border-[#F5F3FF]/30 dark:from-[#1B1035] dark:via-[#140E29] dark:to-[#1B1035]">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5E2BFF] text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F3FF] text-white">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#5E2BFF] dark:text-violet-300">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#7C3AED] dark:text-[#F5F3FF]">
               Your AI Research Partner
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -130,7 +130,7 @@ export function OverviewView({
         <button
           type="button"
           onClick={onNewResearch}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#5E2BFF] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#4F1CE6]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]"
         >
           Let&apos;s find your next lead
           <ArrowRight className="h-3.5 w-3.5" />
@@ -139,7 +139,7 @@ export function OverviewView({
 
       {/* Recent Research & Pipeline Snapshot */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#11131C] lg:col-span-7">
+        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED] lg:col-span-7">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Recent research
@@ -147,60 +147,47 @@ export function OverviewView({
             <button
               type="button"
               onClick={onViewAllLeads}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5E2BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#7C3AED] hover:underline"
             >
               View all <ArrowUpRight className="h-3 w-3" />
             </button>
           </div>
 
-          <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
-            {[
-              {
-                title: "B2B SaaS companies expanding their teams",
-                meta: "Today · United States",
-                count: `${leads.length} leads`,
-              },
-              {
-                title: "Fintech startups with recent product launches",
-                meta: "Yesterday · United States",
-                count: "4 leads",
-              },
-              {
-                title: "Growing developer tools companies",
-                meta: "Dec 10 · Europe",
-                count: "3 leads",
-              },
-            ].map((item) => (
+          {searchesCount === 0 ? (
+            <div className="py-10 text-center text-xs text-slate-400">
+              No searches run yet. Start a new research to see your history here.
+            </div>
+          ) : (
+            <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
               <div
-                key={item.title}
                 onClick={onViewAllLeads}
-                className="flex cursor-pointer items-center justify-between gap-3 py-3 transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                className="flex cursor-pointer items-center justify-between gap-3 py-3 transition hover:bg-[#F5F3FF]/35 dark:hover:bg-slate-800/40"
               >
                 <div>
                   <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                    {item.title}
+                    Latest Olostep discovery run
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-400">
-                    {item.meta}
+                    {searchesCount} {searchesCount === 1 ? "search" : "searches"} completed
                   </p>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xs text-slate-500">{item.count}</span>
+                  <span className="text-xs text-slate-500">{leads.length} leads</span>
                   <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                     Completed
                   </span>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#11131C] lg:col-span-5">
+        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED] lg:col-span-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             Pipeline snapshot
           </h3>
           <div className="mt-5 flex items-center justify-around gap-4">
-            <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-[10px] border-[#5E2BFF] text-center">
+            <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-[10px] border-[#7C3AED] text-center">
               <span className="text-xl font-extrabold text-slate-900 dark:text-white">
                 {leads.length}
               </span>
@@ -210,7 +197,7 @@ export function OverviewView({
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between gap-6">
                 <span className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                  <span className="h-2 w-2 rounded-full bg-[#5E2BFF]" />
+                  <span className="h-2 w-2 rounded-full bg-[#7C3AED]" />
                   Hot leads
                 </span>
                 <span className="font-bold text-slate-900 dark:text-white">
@@ -237,14 +224,14 @@ export function OverviewView({
               </div>
             </div>
           </div>
-          <p className="mt-5 border-t border-slate-100 pt-3 text-center text-[11px] text-slate-500 dark:border-slate-800">
+          <p className="mt-5 border-t border-[#8B5CF6]/20 pt-3 text-center text-[11px] text-slate-500 dark:border-slate-800">
             {hotPct}% of your leads show high buying intent
           </p>
         </div>
       </section>
 
       {/* Top Opportunities Table */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#11131C]">
+      <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             Your top opportunities
@@ -252,16 +239,21 @@ export function OverviewView({
           <button
             type="button"
             onClick={onViewAllLeads}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5E2BFF] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#7C3AED] hover:underline"
           >
             View all leads <ArrowUpRight className="h-3 w-3" />
           </button>
         </div>
 
+        {leads.length === 0 ? (
+          <div className="py-10 text-center text-xs text-slate-400">
+            No leads yet — run your first research to discover opportunities.
+          </div>
+        ) : (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-100 text-[11px] text-slate-400 dark:border-slate-800">
+              <tr className="border-b border-[#8B5CF6]/20 text-[11px] text-slate-400 dark:border-slate-800">
                 <th className="pb-2.5 font-medium">Company</th>
                 <th className="pb-2.5 font-medium">Location</th>
                 <th className="pb-2.5 font-medium">Lead score</th>
@@ -274,7 +266,7 @@ export function OverviewView({
                 <tr
                   key={lead.id}
                   onClick={() => onInspectLead(lead)}
-                  className="cursor-pointer transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                  className="cursor-pointer transition hover:bg-[#F5F3FF]/35 dark:hover:bg-slate-800/40"
                 >
                   <td className="py-3 font-semibold text-slate-900 dark:text-white">
                     {lead.companyName}
@@ -293,7 +285,7 @@ export function OverviewView({
                       {lead.signals.slice(0, 2).map((s) => (
                         <span
                           key={s.id}
-                          className="rounded-md bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300"
+                          className="rounded-md bg-[#FAF8FF] px-2 py-0.5 text-[10px] font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
                         >
                           {s.category.replace("_", " ")}
                         </span>
@@ -308,6 +300,7 @@ export function OverviewView({
             </tbody>
           </table>
         </div>
+        )}
       </section>
     </div>
   );
