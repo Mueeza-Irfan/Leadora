@@ -99,7 +99,7 @@ export function NewResearchView({
         {/* Left Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED] lg:col-span-7"
+          className="space-y-4 card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-xs dark:border-slate-800 dark:bg-[#1C1530] lg:col-span-7"
         >
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -186,7 +186,7 @@ export function NewResearchView({
                     onClick={() => toggleSignal(id)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                       active
-                        ? "border-[#7C3AED] bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                        ? "border-[#7C3AED] bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]"
                         : "border-[#8B5CF6]/35 bg-[#FAF8FF] text-slate-600 hover:bg-[#FAF8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                     }`}
                   >
@@ -247,7 +247,7 @@ export function NewResearchView({
 
         {/* Right: Your Agent at Work */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+          <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#7C3AED]" />
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -304,7 +304,7 @@ export function NewResearchView({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#7C3AED]">
+          <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-[#1C1530]">
             <h3 className="text-xs font-bold text-slate-900 dark:text-white">
               Intelligence you can trust.
             </h3>

@@ -56,7 +56,7 @@ export function EvidencePanel({
 
   if (!lead) {
     return (
-      <aside className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF]/70 p-8 text-center">
+      <aside className="flex h-full min-h-[420px] flex-col items-center justify-center card-3d rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF]/70 p-8 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
           <FileText className="h-6 w-6" />
         </div>
@@ -92,7 +92,7 @@ export function EvidencePanel({
   };
 
   return (
-    <aside className="sticky top-6 flex flex-col overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-sm">
+    <aside className="sticky top-6 flex flex-col overflow-hidden card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-sm">
       <div className="border-b border-[#8B5CF6]/20 bg-[#F5F3FF]/35 p-5">
         <div className="flex items-start justify-between gap-3">
           <div>

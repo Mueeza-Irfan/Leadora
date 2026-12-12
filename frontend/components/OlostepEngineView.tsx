@@ -63,7 +63,7 @@ export function OlostepEngineView({
     <div className="space-y-6">
       {/* Connection Summary */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
+        <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
               FastAPI Backend
@@ -85,7 +85,7 @@ export function OlostepEngineView({
           <p className="mt-1 font-mono text-[11px] text-slate-500">{apiUrl}</p>
         </div>
 
-        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
+        <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
               Verified Web Sources
@@ -100,7 +100,7 @@ export function OlostepEngineView({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
+        <div className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">
               Signals Extracted
@@ -117,7 +117,7 @@ export function OlostepEngineView({
       </section>
 
       {/* 4 Olostep Capabilities */}
-      <section className="rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-xs">
+      <section className="card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-xs">
         <div className="border-b border-[#8B5CF6]/20 pb-4">
           <h2 className="text-base font-bold text-slate-900">
             Olostep v1 Research Architecture
@@ -161,7 +161,7 @@ export function OlostepEngineView({
       </section>
 
       {/* Backend API Contract for Teammate */}
-      <section className="rounded-2xl border border-[#25164D] bg-[#140A2E] p-6 text-slate-100">
+      <section className="card-3d rounded-2xl border border-[#25164D] bg-[#140A2E] p-6 text-slate-100">
         <h3 className="text-sm font-semibold text-white">
           FastAPI Integration Contract
         </h3>

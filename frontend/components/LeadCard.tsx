@@ -43,7 +43,7 @@ export function LeadCard({
   return (
     <article
       onClick={onSelect}
-      className={`group cursor-pointer rounded-2xl border p-4 transition-all ${
+      className={`group cursor-pointer card-3d rounded-2xl border p-4 transition-all ${
         isSelected
           ? "border-[#7C3AED] bg-[#FAF8FF]/40 shadow-md ring-2 ring-violet-100"
           : "border-[#8B5CF6]/35 bg-[#FAF8FF] hover:border-slate-300 hover:shadow-sm"

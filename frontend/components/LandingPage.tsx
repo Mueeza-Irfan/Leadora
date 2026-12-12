@@ -27,9 +27,9 @@ export function LandingPage({
   onOpenAuth,
 }: LandingPageProps) {
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-slate-900 dark:bg-[#7C3AED] dark:text-slate-100">
+    <div className="min-h-screen bg-[#FAF8FF] text-slate-900 dark:bg-[#1C1530] dark:text-slate-100">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#8B5CF6]/20 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#7C3AED]/90">
+      <header className="sticky top-0 z-30 border-b border-[#8B5CF6]/20 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#1C1530]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <LeadoraLogo compact showTagline={false} />
 
@@ -146,7 +146,7 @@ export function LandingPage({
                   ].map((item) => (
                     <div
                       key={item.step}
-                      className="flex items-center justify-between rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/60"
+                      className="flex items-center justify-between card-3d rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/60"
                     >
                       <div>
                         <p className="text-xs font-bold text-slate-900 dark:text-white">
@@ -161,7 +161,7 @@ export function LandingPage({
                   ))}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between rounded-2xl border border-[#8B5CF6]/25 bg-white/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50">
+                <div className="mt-5 flex items-center justify-between card-3d rounded-2xl border border-[#8B5CF6]/25 bg-white/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50">
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                       Outreach Ready
@@ -250,7 +250,7 @@ export function LandingPage({
             ].map(({ step, title, desc, svg }) => (
               <div
                 key={step}
-                className="flex flex-col items-center rounded-2xl border border-[#8B5CF6]/25 bg-[#FAF8FF] p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/60"
+                className="flex flex-col items-center card-3d rounded-2xl border border-[#8B5CF6]/25 bg-[#FAF8FF] p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/60"
               >
                 <div className="mb-2">{svg}</div>
                 <span className="mt-2 text-[10px] font-bold tracking-widest text-[#7C3AED] dark:text-[#A78BFA]">
@@ -316,9 +316,9 @@ export function LandingPage({
             ].map(({ title, desc, icon: Icon }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-[#8B5CF6]/30 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="card-3d rounded-2xl border border-[#8B5CF6]/30 bg-[#FAF8FF] p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <h3 className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
@@ -393,9 +393,9 @@ export function LandingPage({
             ].map(({ name, desc, icon: Icon }) => (
               <div
                 key={name}
-                className="flex items-start gap-3 rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="flex items-start gap-3 card-3d rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAF8FF] text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>

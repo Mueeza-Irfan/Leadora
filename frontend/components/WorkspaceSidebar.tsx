@@ -63,7 +63,7 @@ export function WorkspaceSidebar({
   ];
 
   return (
-    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-[#8B5CF6]/35 bg-[#FAF8FF] dark:border-slate-800 dark:bg-[#7C3AED] lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:border-b-0 lg:border-r">
+    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-[#8B5CF6]/35 bg-[#FAF8FF] dark:border-slate-800 dark:bg-[#1C1530] lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:border-b-0 lg:border-r">
       <div>
         {/* Transparent Logo Header */}
         <div className="border-b border-[#8B5CF6]/20 px-4 py-4 dark:border-slate-800/80">
@@ -80,7 +80,7 @@ export function WorkspaceSidebar({
         {/* Workspace Pill */}
         <div className="px-3 pt-3">
           <div className="flex items-center gap-2.5 rounded-xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/35 px-3 py-2 dark:border-slate-800 dark:bg-slate-900/60">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8FF] text-xs font-bold text-[#7C3AED] dark:bg-[#7C3AED]/30 dark:text-[#F5F3FF]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8FF] text-xs font-bold text-[#7C3AED] dark:bg-[#1C1530]/30 dark:text-[#F5F3FF]">
               L
             </div>
             <div className="min-w-0">
@@ -108,7 +108,7 @@ export function WorkspaceSidebar({
                 onClick={() => onSelectTab(id)}
                 className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium transition ${
                   active
-                    ? "bg-[#FAF8FF] font-semibold text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                    ? "bg-[#FAF8FF] font-semibold text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]"
                     : "text-slate-600 hover:bg-[#FAF8FF] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
                 }`}
               >
@@ -138,7 +138,7 @@ export function WorkspaceSidebar({
                 onClick={() => onSelectTab(id)}
                 className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
                   active
-                    ? "bg-[#FAF8FF] font-semibold text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                    ? "bg-[#FAF8FF] font-semibold text-[#7C3AED] dark:bg-[#1C1530]/25 dark:text-[#F5F3FF]"
                     : "text-slate-600 hover:bg-[#FAF8FF] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
                 }`}
               >
@@ -152,7 +152,7 @@ export function WorkspaceSidebar({
 
       {/* Bottom CTA Card */}
       <div className="hidden space-y-3 border-t border-[#8B5CF6]/20 p-3 dark:border-slate-800 lg:block">
-        <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#F5F3FF]/45 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+        <div className="card-3d rounded-2xl border border-[#8B5CF6]/30 bg-[#F5F3FF]/45 p-3 dark:border-slate-800 dark:bg-slate-900/70">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             {backendOnline ? "Olostep Live" : "Olostep Ready"}
