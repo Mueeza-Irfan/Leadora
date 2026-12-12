@@ -64,7 +64,7 @@ export function AgentTracePanel({
     <section className="overflow-hidden rounded-2xl border border-[#25164D] bg-[#140A2E] text-slate-100 shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#25164D] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5E2BFF]/25 text-[#A78BFA]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED]/25 text-[#A78BFA]">
             <Terminal className="h-4 w-4" />
           </span>
           <div>
@@ -89,7 +89,7 @@ export function AgentTracePanel({
             <button
               type="button"
               onClick={onViewLeads}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E2BFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#4F1CE6]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C3AED] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]"
             >
               Inspect {leadCount} Scored Leads
               <ArrowRight className="h-3.5 w-3.5" />

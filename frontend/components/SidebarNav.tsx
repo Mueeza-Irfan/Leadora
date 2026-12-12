@@ -49,7 +49,7 @@ export function SidebarNav({
       <div>
         {/* Brand Header */}
         <div className="flex items-center gap-3 border-b border-[#25164D] px-5 py-5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4A1DF0] to-[#7C3AED] text-white shadow-lg shadow-[#5E2BFF]/30">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4A1DF0] to-[#7C3AED] text-white shadow-lg shadow-[#7C3AED]/30">
             <Radar className="h-5 w-5" />
           </div>
           <div className="min-w-0">
@@ -64,7 +64,7 @@ export function SidebarNav({
 
         {/* Navigation */}
         <nav className="flex gap-1.5 overflow-x-auto p-3 lg:flex-col lg:space-y-1 lg:overflow-visible">
-          <div className="hidden px-2.5 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-widest text-violet-300/60 lg:block">
+          <div className="hidden px-2.5 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-widest text-[#F5F3FF]/60 lg:block">
             Workspace
           </div>
           {NAV_ITEMS.map(({ id, label, description, icon: Icon }) => {
@@ -76,7 +76,7 @@ export function SidebarNav({
                 onClick={() => onSelectView(id)}
                 className={`group flex shrink-0 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
                   active
-                    ? "bg-[#5E2BFF]/25 text-white ring-1 ring-inset ring-[#7C4DFF]/60"
+                    ? "bg-[#7C3AED]/25 text-white ring-1 ring-inset ring-[#7C4DFF]/60"
                     : "text-violet-200/75 hover:bg-[#211247] hover:text-white"
                 }`}
               >
@@ -85,12 +85,12 @@ export function SidebarNav({
                     className={`h-4 w-4 shrink-0 ${
                       active
                         ? "text-[#A78BFA]"
-                        : "text-violet-300/60 group-hover:text-violet-200"
+                        : "text-[#F5F3FF]/60 group-hover:text-violet-200"
                     }`}
                   />
                   <div>
                     <div className="text-xs font-semibold">{label}</div>
-                    <div className="hidden text-[10px] text-violet-300/60 lg:block">
+                    <div className="hidden text-[10px] text-[#F5F3FF]/60 lg:block">
                       {description}
                     </div>
                   </div>
@@ -100,7 +100,7 @@ export function SidebarNav({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       active
-                        ? "bg-[#5E2BFF] text-white"
+                        ? "bg-[#7C3AED] text-white"
                         : "bg-[#25164D] text-violet-200"
                     }`}
                   >
@@ -138,12 +138,12 @@ export function SidebarNav({
               {backendOnline && dataSource === "live" ? "Connected" : "Demo"}
             </span>
           </div>
-          <p className="mt-1.5 truncate font-mono text-[10px] text-violet-300/60">
+          <p className="mt-1.5 truncate font-mono text-[10px] text-[#F5F3FF]/60">
             localhost:8000
           </p>
         </div>
 
-        <div className="flex items-center gap-2 px-1 text-[11px] text-violet-300/70">
+        <div className="flex items-center gap-2 px-1 text-[11px] text-[#F5F3FF]/70">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
           <span>Olostep v1 Research Ready</span>
         </div>

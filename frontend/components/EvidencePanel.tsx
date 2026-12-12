@@ -47,7 +47,7 @@ export function EvidencePanel({
 
   if (!lead) {
     return (
-      <aside className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/70 p-8 text-center">
+      <aside className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#FAF8FF]/70 p-8 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
           <FileText className="h-6 w-6" />
         </div>
@@ -83,8 +83,8 @@ export function EvidencePanel({
   };
 
   return (
-    <aside className="sticky top-6 flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 bg-slate-50/70 p-5">
+    <aside className="sticky top-6 flex flex-col overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#FAF8FF] shadow-sm">
+      <div className="border-b border-[#8B5CF6]/20 bg-[#F5F3FF]/35 p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -105,7 +105,7 @@ export function EvidencePanel({
             onClick={() => onTabChange("evidence")}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
               activeTab === "evidence"
-                ? "bg-white text-slate-900 shadow-xs"
+                ? "bg-[#FAF8FF] text-slate-900 shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -117,7 +117,7 @@ export function EvidencePanel({
             onClick={() => onTabChange("outreach")}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
               activeTab === "outreach"
-                ? "bg-white text-slate-900 shadow-xs"
+                ? "bg-[#FAF8FF] text-slate-900 shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -143,7 +143,7 @@ export function EvidencePanel({
                 return (
                   <div
                     key={factor.label}
-                    className="rounded-xl border border-slate-100 bg-slate-50/60 p-3"
+                    className="rounded-xl border border-[#8B5CF6]/20 bg-[#FAF8FF]/60 p-3"
                   >
                     <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
                       <span>{factor.label}</span>
@@ -176,7 +176,7 @@ export function EvidencePanel({
               {lead.signals.map((sig) => (
                 <div
                   key={sig.id}
-                  className="rounded-xl border border-slate-200 bg-white p-3"
+                  className="rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <SignalCategoryBadge category={sig.category} />
@@ -250,7 +250,7 @@ export function EvidencePanel({
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     tone === option.id
                       ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                      : "border-[#8B5CF6]/35 bg-[#FAF8FF] text-slate-600 hover:bg-[#FAF8FF]"
                   }`}
                 >
                   {option.label}
@@ -271,7 +271,7 @@ export function EvidencePanel({
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
+              className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-indigo-500 focus:bg-[#FAF8FF]"
             />
           </div>
 
@@ -287,7 +287,7 @@ export function EvidencePanel({
               rows={9}
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs leading-relaxed text-slate-800 outline-none focus:border-indigo-500 focus:bg-white"
+              className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 p-3 text-xs leading-relaxed text-slate-800 outline-none focus:border-indigo-500 focus:bg-[#FAF8FF]"
             />
           </div>
 
@@ -304,7 +304,7 @@ export function EvidencePanel({
               value={customNote}
               onChange={(e) => setCustomNote(e.target.value)}
               placeholder="e.g. Mention our free 14-day pilot for Q2 teams"
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500"
+              className="mt-1 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -313,7 +313,7 @@ export function EvidencePanel({
               type="button"
               onClick={() => handleRegenerate(tone)}
               disabled={isGenerating}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#FAF8FF] disabled:opacity-60"
             >
               {isGenerating ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -326,7 +326,7 @@ export function EvidencePanel({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#5E2BFF] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#4F1CE6]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#8B5CF6]"
             >
               {copied ? (
                 <>

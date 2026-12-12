@@ -2,13 +2,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #faf8ff;
+  --foreground: #2e1065;
 }
 
 .dark {
-  --background: #0b0d14;
-  --foreground: #f8fafc;
+  --background: #100b1d;
+  --foreground: #f5f3ff;
 }
 
 @theme inline {

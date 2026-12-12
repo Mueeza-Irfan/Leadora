@@ -63,10 +63,10 @@ export function WorkspaceSidebar({
   ];
 
   return (
-    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#11131C] lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:border-b-0 lg:border-r">
+    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-[#8B5CF6]/35 bg-[#FAF8FF] dark:border-slate-800 dark:bg-[#7C3AED] lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:border-b-0 lg:border-r">
       <div>
         {/* Transparent Logo Header */}
-        <div className="border-b border-slate-100 px-4 py-4 dark:border-slate-800/80">
+        <div className="border-b border-[#8B5CF6]/20 px-4 py-4 dark:border-slate-800/80">
           <button
             type="button"
             onClick={onBackToLanding}
@@ -79,8 +79,8 @@ export function WorkspaceSidebar({
 
         {/* Workspace Pill */}
         <div className="px-3 pt-3">
-          <div className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-900/60">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-100 text-xs font-bold text-[#5E2BFF] dark:bg-violet-950 dark:text-violet-300">
+          <div className="flex items-center gap-2.5 rounded-xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/35 px-3 py-2 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8FF] text-xs font-bold text-[#7C3AED] dark:bg-[#7C3AED]/30 dark:text-[#F5F3FF]">
               L
             </div>
             <div className="min-w-0">
@@ -108,8 +108,8 @@ export function WorkspaceSidebar({
                 onClick={() => onSelectTab(id)}
                 className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium transition ${
                   active
-                    ? "bg-violet-50 font-semibold text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
+                    ? "bg-[#FAF8FF] font-semibold text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                    : "text-slate-600 hover:bg-[#FAF8FF] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -138,8 +138,8 @@ export function WorkspaceSidebar({
                 onClick={() => onSelectTab(id)}
                 className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
                   active
-                    ? "bg-violet-50 font-semibold text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
+                    ? "bg-[#FAF8FF] font-semibold text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]"
+                    : "text-slate-600 hover:bg-[#FAF8FF] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -151,8 +151,8 @@ export function WorkspaceSidebar({
       </div>
 
       {/* Bottom CTA Card */}
-      <div className="hidden space-y-3 border-t border-slate-100 p-3 dark:border-slate-800 lg:block">
-        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className="hidden space-y-3 border-t border-[#8B5CF6]/20 p-3 dark:border-slate-800 lg:block">
+        <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#F5F3FF]/45 p-3 dark:border-slate-800 dark:bg-slate-900/70">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             {backendOnline ? "Olostep Live" : "Olostep Ready"}
@@ -166,7 +166,7 @@ export function WorkspaceSidebar({
           <button
             type="button"
             onClick={() => onSelectTab("research")}
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#5E2BFF] py-2 text-xs font-semibold text-white transition hover:bg-[#4F1CE6]"
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#F5F3FF] py-2 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]"
           >
             Start researching
             <ArrowRight className="h-3.5 w-3.5" />
