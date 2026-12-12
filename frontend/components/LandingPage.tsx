@@ -121,82 +121,70 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Floating Opportunity Card */}
+          {/* 3D Floating AI Research Hub */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#8B5CF6]/35/90 bg-[#FAF8FF] p-6 shadow-xl shadow-violet-950/5 dark:border-slate-800 dark:bg-slate-900/90">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
-                  Your Next Opportunity
-                </span>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium normal-case text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                  Live preview
-                </span>
-              </div>
+            <div className="relative mx-auto max-w-md">
+              <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#7C3AED]/20 via-[#8B5CF6]/10 to-emerald-400/15 blur-2xl" />
 
-              <div className="mt-5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 dark:bg-slate-800 dark:text-white">
-                    L
-                  </div>
+              <div className="animate-float card-3d relative rounded-3xl border border-[#8B5CF6]/35 bg-[#FAF8FF] p-6 shadow-2xl shadow-[#7C3AED]/15 dark:border-slate-800 dark:bg-slate-900/95">
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="inline-flex items-center gap-1.5 text-[#7C3AED] dark:text-[#A78BFA]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Olostep Live Signal Radar
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold normal-case text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                    Active Agent
+                  </span>
+                </div>
+
+                <div className="mt-5 space-y-2.5">
+                  {[
+                    { step: "Olostep Answers", detail: "Matched 14 ICP companies", pct: "96%" },
+                    { step: "Olostep Maps", detail: "Scanned /careers & /contact", pct: "100%" },
+                    { step: "Olostep Scrapes", detail: "Extracted verified email & quote", pct: "92%" },
+                  ].map((item) => (
+                    <div
+                      key={item.step}
+                      className="flex items-center justify-between rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/60"
+                    >
+                      <div>
+                        <p className="text-xs font-bold text-slate-900 dark:text-white">
+                          {item.step}
+                        </p>
+                        <p className="text-[11px] text-slate-500">{item.detail}</p>
+                      </div>
+                      <span className="rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7C3AED] dark:text-[#A78BFA]">
+                        {item.pct}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between rounded-2xl border border-[#8B5CF6]/25 bg-white/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                      Linear
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      linear.app · San Francisco, US
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      Outreach Ready
+                    </p>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      Verified contact + personalized email
                     </p>
                   </div>
-                </div>
-
-                <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-4 border-[#7C3AED] text-center">
-                  <span className="text-base font-extrabold leading-none text-slate-900 dark:text-white">
-                    94
-                  </span>
-                  <span className="text-[9px] font-medium text-slate-400">
-                    /100
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onEnterWorkspace("research")}
+                    className="inline-flex items-center gap-1 rounded-xl bg-[#7C3AED] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6D28D9]"
+                  >
+                    Launch <ArrowRight className="h-3 w-3" />
+                  </button>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#FAF8FF]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#7C3AED] dark:bg-[#F5F3FF]/20 dark:text-[#FAF8FF]">
-                  Hot opportunity
+              <div className="animate-float-delayed mt-3 flex justify-end">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/30 bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#7C3AED] shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-[#A78BFA]">
+                  <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
+                  Explainable Intent Score: 94/100
                 </span>
-                <span className="rounded-full bg-[#FAF8FF] px-2.5 py-0.5 text-xs font-medium text-[#7C3AED] dark:bg-[#7C3AED]/25 dark:text-[#F5F3FF]">
-                  Hiring
-                </span>
-                <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
-                  New product launch
-                </span>
-              </div>
-
-              <div className="mt-5 rounded-2xl border border-[#8B5CF6]/20 bg-[#F5F3FF]/45 p-4 dark:border-slate-800 dark:bg-slate-800/50">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  A Reason to Connect
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                  &ldquo;We&apos;re growing our team to help more companies build
-                  better products.&rdquo;
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onEnterWorkspace("leads")}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#7C3AED] hover:underline"
-                >
-                  Linear careers <ArrowUpRight className="h-3 w-3" />
-                </button>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between text-xs text-slate-400">
-                <span>Verified evidence · ready for outreach</span>
-                <button
-                  type="button"
-                  onClick={() => onEnterWorkspace("leads")}
-                  className="inline-flex items-center gap-1 font-semibold text-[#7C3AED] hover:underline"
-                >
-                  Explore lead <ArrowRight className="h-3 w-3" />
-                </button>
               </div>
             </div>
           </div>
