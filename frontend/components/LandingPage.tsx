@@ -1,0 +1,417 @@
+"use client";
+
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Download,
+  FileSearch,
+  Globe,
+  Mail,
+  MapPin,
+  Network,
+  Search,
+  Sparkles,
+  Target,
+  TrendingUp,
+} from "lucide-react";
+import { LeadoraLogo } from "./LeadoraLogo";
+
+interface LandingPageProps {
+  onEnterWorkspace: (initialView?: "overview" | "research" | "leads") => void;
+  onOpenAuth: (mode: "signin" | "signup") => void;
+}
+
+export function LandingPage({
+  onEnterWorkspace,
+  onOpenAuth,
+}: LandingPageProps) {
+  return (
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0B0D14] dark:text-slate-100">
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0B0D14]/90">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <LeadoraLogo compact showTagline={false} />
+
+          <nav className="hidden items-center gap-7 text-xs font-medium text-slate-600 dark:text-slate-300 md:flex">
+            <a href="#how-it-works" className="transition hover:text-[#5E2BFF]">
+              How it works
+            </a>
+            <a href="#why-leadora" className="transition hover:text-[#5E2BFF]">
+              Why Leadora
+            </a>
+            <button
+              type="button"
+              onClick={() => onEnterWorkspace("overview")}
+              className="transition hover:text-[#5E2BFF]"
+            >
+              Explore demo
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenAuth("signin")}
+              className="text-xs font-semibold text-slate-700 transition hover:text-[#5E2BFF] dark:text-slate-300"
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenAuth("signup")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#5E2BFF] px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+            >
+              Get started
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50/70 via-white to-white py-16 dark:border-slate-800/70 dark:from-[#120D24] dark:via-[#0B0D14] dark:to-[#0B0D14] sm:py-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-semibold text-[#5E2BFF] dark:border-violet-800/60 dark:bg-violet-950/50 dark:text-violet-300">
+              <Sparkles className="h-3 w-3" />
+              Your AI-powered B2B research partner
+            </span>
+
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+              Leadora.
+              <span className="block">Find smarter.</span>
+              <span className="block text-[#5E2BFF]">Connect better.</span>
+            </h1>
+
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              Turn your ideal customer profile into real opportunities. Discover
+              the right companies, understand their buying signals, and start
+              conversations that count.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onEnterWorkspace("research")}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#5E2BFF] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+              >
+                Find your next customer
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onEnterWorkspace("overview")}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Explore live demo
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                Explainable lead scores
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                Evidence-backed outreach
+              </span>
+            </div>
+          </div>
+
+          {/* Floating Opportunity Card */}
+          <div className="lg:col-span-6">
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-violet-950/5 dark:border-slate-800 dark:bg-slate-900/90">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-[#5E2BFF]" />
+                  Your Next Opportunity
+                </span>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium normal-case text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  Live preview
+                </span>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-800 dark:bg-slate-800 dark:text-white">
+                    L
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                      Linear
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      linear.app · San Francisco, US
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-4 border-[#5E2BFF] text-center">
+                  <span className="text-base font-extrabold leading-none text-slate-900 dark:text-white">
+                    94
+                  </span>
+                  <span className="text-[9px] font-medium text-slate-400">
+                    /100
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  Hot opportunity
+                </span>
+                <span className="rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-medium text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                  Hiring
+                </span>
+                <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                  New product launch
+                </span>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  A Reason to Connect
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  &ldquo;We&apos;re growing our team to help more companies build
+                  better products.&rdquo;
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onEnterWorkspace("leads")}
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#5E2BFF] hover:underline"
+                >
+                  Linear careers <ArrowUpRight className="h-3 w-3" />
+                </button>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between text-xs text-slate-400">
+                <span>Verified evidence · ready for outreach</span>
+                <button
+                  type="button"
+                  onClick={() => onEnterWorkspace("leads")}
+                  className="inline-flex items-center gap-1 font-semibold text-[#5E2BFF] hover:underline"
+                >
+                  Explore lead <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Three Steps */}
+      <section id="how-it-works" className="py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5E2BFF]">
+            From Context to Connection
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+            Three steps. Better opportunities.
+          </h2>
+          <p className="mt-2 text-sm text-slate-500">
+            You bring the vision. Your agent brings the research.
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {[
+              {
+                step: "STEP 01",
+                title: "Describe your ideal customer",
+                desc: "Tell us about your product, your target market, and the signals you care about.",
+                icon: Target,
+              },
+              {
+                step: "STEP 02",
+                title: "Let your agent do the research",
+                desc: "Your agent discovers companies and explores the pages that reveal real context.",
+                icon: Search,
+              },
+              {
+                step: "STEP 03",
+                title: "Make the right connection",
+                desc: "Get scored leads, clear evidence, and personalized emails ready to make your own.",
+                icon: Mail,
+              },
+            ].map(({ step, title, desc, icon: Icon }) => (
+              <div key={step} className="flex flex-col items-center px-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <span className="mt-4 text-[10px] font-bold tracking-widest text-slate-400">
+                  {step}
+                </span>
+                <h3 className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
+                  {title}
+                </h3>
+                <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-500">
+                  {desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Leadora */}
+      <section
+        id="why-leadora"
+        className="border-y border-slate-100 bg-slate-50/70 py-16 dark:border-slate-800 dark:bg-slate-900/40 sm:py-20"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5E2BFF]">
+            A Little Intelligence Goes a Long Way
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+            Not just leads. A reason to reach out.
+          </h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Research that goes deeper",
+                desc: "Find companies that match your ideal customer, not just a list of names.",
+                icon: Search,
+              },
+              {
+                title: "Signals that matter",
+                desc: "Spot hiring, expansion, funding, and other moments that open a door.",
+                icon: Target,
+              },
+              {
+                title: "Evidence you can follow",
+                desc: "Every live signal connects to its source. Context you can verify.",
+                icon: Globe,
+              },
+              {
+                title: "Scores with a reason",
+                desc: "Understand relevance, signal strength, evidence quality, and location fit.",
+                icon: TrendingUp,
+              },
+              {
+                title: "Outreach that feels personal",
+                desc: "Start a real conversation with emails grounded in your research.",
+                icon: Mail,
+              },
+              {
+                title: "A pipeline you can take anywhere",
+                desc: "Save opportunities, track conversations, and export your shortlist.",
+                icon: Download,
+              },
+            ].map(({ title, desc, icon: Icon }) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <h3 className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
+                  {title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                  {desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Powered by Olostep */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+              Built on Real Web Intelligence
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+              Powered by Olostep.
+            </h2>
+            <p className="mt-3 text-xs leading-relaxed text-slate-500 sm:text-sm">
+              Company discovery, location intelligence, website scraping, and
+              deep page research — connected into one thoughtful workflow.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {[
+              {
+                name: "Maps",
+                desc: "Find businesses by location",
+                icon: MapPin,
+              },
+              {
+                name: "Answers",
+                desc: "Discover the right companies",
+                icon: Sparkles,
+              },
+              {
+                name: "Scrapes",
+                desc: "Extract website data",
+                icon: FileSearch,
+              },
+              {
+                name: "Crawls",
+                desc: "Research multiple site pages",
+                icon: Network,
+              },
+            ].map(({ name, desc, icon: Icon }) => (
+              <div
+                key={name}
+                className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-[#5E2BFF] dark:bg-violet-950/60 dark:text-violet-300">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    {name}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-500">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="border-t border-slate-100 bg-slate-50/70 py-16 text-center dark:border-slate-800 dark:bg-slate-900/40">
+        <div className="mx-auto max-w-2xl px-4">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5E2BFF]">
+            From Research to Real Connections
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+            Your next great conversation starts here.
+          </h2>
+          <p className="mt-2 text-xs text-slate-500 sm:text-sm">
+            Find the right company. Know why they fit. Make it personal.
+          </p>
+          <button
+            type="button"
+            onClick={() => onOpenAuth("signup")}
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#5E2BFF] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#5E2BFF]/25 transition hover:bg-[#4F1CE6]"
+          >
+            Start with Leadora
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </section>
+
+      {/* Clean Footer (No Lovable Badge) */}
+      <footer className="border-t border-slate-100 py-6 dark:border-slate-800">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:px-6">
+          <LeadoraLogo compact showTagline={false} />
+          <p>© 2026 Leadora. Find smarter. Connect better.</p>
+          <span className="font-medium text-slate-600 dark:text-slate-400">
+            Powered by Olostep
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}
