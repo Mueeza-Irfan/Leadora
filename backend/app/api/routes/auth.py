@@ -66,10 +66,13 @@ def get_current_user(
     repo = get_user_repository()
     user = repo.get_by_id(str(claims["sub"]))
     if not user:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Account not found. Please sign up.",
-        )
+        return {
+            "id": str(claims["sub"]),
+            "name": str(claims.get("name") or "User"),
+            "email": str(claims.get("email") or ""),
+            "workspace": str(claims.get("workspace") or "My Workspace"),
+            "avatar_url": None,
+        }
     return user
 
 
@@ -92,7 +95,12 @@ async def signup(payload: SignupRequest) -> AuthResponse:
     )
     settings = get_settings()
     token = create_access_token(
-        {"sub": user["id"], "email": user["email"]},
+        {
+            "sub": user["id"],
+            "email": user["email"],
+            "name": user["name"],
+            "workspace": user["workspace"],
+        },
         secret=settings.APP_SECRET_KEY,
         expire_hours=settings.ACCESS_TOKEN_EXPIRE_HOURS,
     )
@@ -111,7 +119,12 @@ async def signin(payload: SigninRequest) -> AuthResponse:
         )
     settings = get_settings()
     token = create_access_token(
-        {"sub": user_row["id"], "email": user_row["email"]},
+        {
+            "sub": user_row["id"],
+            "email": user_row["email"],
+            "name": user_row["name"],
+            "workspace": user_row["workspace"],
+        },
         secret=settings.APP_SECRET_KEY,
         expire_hours=settings.ACCESS_TOKEN_EXPIRE_HOURS,
     )
