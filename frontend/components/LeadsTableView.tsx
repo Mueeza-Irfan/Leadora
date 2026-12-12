@@ -7,8 +7,10 @@ import {
   Bookmark,
   Clock,
   Download,
+  ExternalLink,
   FileText,
   Flame,
+  Mail,
   Plus,
   Search,
   X,
@@ -212,9 +214,20 @@ export function LeadsTableView({
                       <div className="font-semibold text-slate-900 dark:text-white">
                         {lead.companyName}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <a
+                        href={
+                          lead.domain.startsWith("http")
+                            ? lead.domain
+                            : `https://${lead.domain}`
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#7C3AED] hover:underline dark:text-[#A78BFA]"
+                      >
                         {lead.domain}
-                      </div>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
                     </td>
                     <td className="px-4 py-3.5 text-slate-500">
                       {lead.location}
@@ -283,9 +296,22 @@ export function LeadsTableView({
                           type="button"
                           onClick={() => {
                             setDrawerLead(lead);
+                            setDrawerTab("outreach");
+                          }}
+                          aria-label="Draft outreach email"
+                          title="Draft outreach email"
+                          className="rounded-lg p-1.5 text-slate-400 transition hover:text-[#7C3AED]"
+                        >
+                          <Mail className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDrawerLead(lead);
                             setDrawerTab("evidence");
                           }}
                           aria-label="Inspect lead"
+                          title="Inspect evidence & score"
                           className="rounded-lg p-1.5 text-slate-400 transition hover:text-[#7C3AED]"
                         >
                           <ArrowUpRight className="h-4 w-4" />

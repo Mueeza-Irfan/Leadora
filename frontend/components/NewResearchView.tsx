@@ -1,5 +1,6 @@
 "use client";
 
+import { COUNTRIES_A_TO_Z } from "@/lib/countries";
 import { DiscoveryQuery, SignalCategory } from "@/lib/types";
 import {
   CheckCircle2,
@@ -139,13 +140,18 @@ export function NewResearchView({
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Target location
               </label>
-              <input
-                type="text"
+              <select
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="e.g. United States, Austin TX, Europe"
                 className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
+              >
+                <option value="">All Countries (Global)</option>
+                {COUNTRIES_A_TO_Z.map((country) => (
+                  <option key={country} value={country}>
+                    {country}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
