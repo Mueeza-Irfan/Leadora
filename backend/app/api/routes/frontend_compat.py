@@ -1,3 +1,4 @@
+import asyncio
 import re
 import time
 from typing import Any, Dict, List
@@ -23,6 +24,7 @@ from app.schemas.lead import (
     SignalCategory,
 )
 from app.services.llm.analyzer import LeadAnalyzer
+from app.services.olostep.client import OlostepClient
 
 router = APIRouter(prefix="/api/leads", tags=["Frontend API"])
 
@@ -173,6 +175,24 @@ async def list_leads_for_frontend(
     return [_to_frontend_lead(record, idx) for idx, record in enumerate(records)]
 
 
+async def _enrich_contact_email(lead: FrontendLead, client: OlostepClient) -> None:
+    if lead.contactEmail or not lead.domain:
+        return
+    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    for path in ("/contact", "/contact-us"):
+        try:
+            res = await client.scrape(f"https://{lead.domain}{path}")
+            content = ""
+            if isinstance(res, dict):
+                content = str(res.get("markdown_content") or res.get("text_content") or res.get("content") or res)
+            for match in re.findall(pattern, content):
+                if not match.lower().endswith((".png", ".jpg", ".jpeg", ".svg", ".webp")):
+                    lead.contactEmail = match
+                    return
+        except Exception:
+            continue
+
+
 @router.post("/discover", response_model=FrontendDiscoveryResponse)
 async def discover_leads_for_frontend(
     query: FrontendDiscoveryQuery,
@@ -203,6 +223,9 @@ async def discover_leads_for_frontend(
     repo.save_discovery(internal_req, response)
 
     frontend_leads = [_to_frontend_lead(lead, idx) for idx, lead in enumerate(response.leads)]
+    if not response.mock_mode and frontend_leads:
+        olostep_client = OlostepClient()
+        await asyncio.gather(*[_enrich_contact_email(lead, olostep_client) for lead in frontend_leads])
     elapsed_ms = max(100, int((time.perf_counter() - started) * 1000))
     mode_label = "mock" if response.mock_mode else "live"
 
