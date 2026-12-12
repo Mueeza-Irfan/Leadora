@@ -166,7 +166,7 @@ export function WorkspaceSidebar({
           <button
             type="button"
             onClick={() => onSelectTab("research")}
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#F5F3FF] py-2 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]"
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#6D28D9]"
           >
             Start researching
             <ArrowRight className="h-3.5 w-3.5" />

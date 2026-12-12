@@ -15,16 +15,10 @@ import {
   WorkspaceSidebar,
   WorkspaceTab,
 } from "@/components/WorkspaceSidebar";
-import {
-  AuthUser,
-  checkBackendHealth,
-  discoverLeads,
-  fetchCurrentUser,
-  fetchSavedLeads,
-} from "@/lib/api";
+import { checkBackendHealth, discoverLeads } from "@/lib/api";
 import { DiscoveryQuery, Lead, OutreachEmail } from "@/lib/types";
 import { Bell, Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const TAB_LABELS: Record<WorkspaceTab, string> = {
   overview: "Overview",
@@ -36,57 +30,110 @@ const TAB_LABELS: Record<WorkspaceTab, string> = {
   help: "Help & support",
 };
 
+function readStored<T>(key: string, fallback: T): T {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function HomePage() {
   const [surface, setSurface] = useState<
     "landing" | "signin" | "signup" | "workspace"
-  >("landing");
-  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
-  const [pendingTab, setPendingTab] = useState<"overview" | "research" | "leads">(
-    "overview"
+  >(() => readStored("leadora_surface", "landing"));
+  const [userInitial, setUserInitial] = useState(() =>
+    readStored("leadora_user_initial", "M")
   );
-  const [userInitial, setUserInitial] = useState("U");
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>("overview");
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
-  const [statuses, setStatuses] = useState<Record<string, string>>({});
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() =>
+    readStored("leadora_active_tab", "overview")
+  );
+  const [leads, setLeads] = useState<Lead[]>(() =>
+    readStored("leadora_leads", [])
+  );
+  const [savedIds, setSavedIds] = useState<string[]>(() =>
+    readStored("leadora_saved_ids", [])
+  );
+  const [statuses, setStatuses] = useState<Record<string, string>>(() =>
+    readStored("leadora_statuses", {})
+  );
   const [isDiscovering, setIsDiscovering] = useState(false);
   const [hasCompletedRun, setHasCompletedRun] = useState(false);
-  const [searchesCount, setSearchesCount] = useState(0);
+  const [researchError, setResearchError] = useState<string | null>(null);
+  const [searchesCount, setSearchesCount] = useState<number>(() =>
+    readStored("leadora_searches_count", 0)
+  );
+  const [history, setHistory] = useState<
+    { query: string; industry: string; location: string; count: number; date: string }[]
+  >(() => readStored("leadora_history", []));
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     checkBackendHealth().then(setBackendOnline);
-    fetchCurrentUser().then((user) => {
-      if (user) {
-        setCurrentUser(user);
-        setUserInitial((user.name[0] || "U").toUpperCase());
-        fetchSavedLeads().then((saved) => {
-          if (saved.length > 0) setLeads(saved);
-        });
-      }
-    });
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("leadora_surface", JSON.stringify(surface));
+      localStorage.setItem("leadora_user_initial", JSON.stringify(userInitial));
+      localStorage.setItem("leadora_active_tab", JSON.stringify(activeTab));
+      localStorage.setItem("leadora_leads", JSON.stringify(leads));
+      localStorage.setItem("leadora_saved_ids", JSON.stringify(savedIds));
+      localStorage.setItem("leadora_statuses", JSON.stringify(statuses));
+      localStorage.setItem("leadora_searches_count", String(searchesCount));
+      localStorage.setItem("leadora_history", JSON.stringify(history));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [surface, userInitial, activeTab, leads, savedIds, statuses, searchesCount, history]);
 
   const handleEnterWorkspace = (
     initialTab: "overview" | "research" | "leads" = "overview"
   ) => {
-    if (!currentUser) {
-      setPendingTab(initialTab);
-      setSurface("signin");
-      return;
-    }
     setActiveTab(initialTab);
     setSurface("workspace");
   };
 
   const handleRunResearch = async (query: DiscoveryQuery) => {
     setIsDiscovering(true);
+    setResearchError(null);
     try {
       const result = await discoverLeads(query);
-      setLeads(result.leads);
+      if (result.leads.length === 0) {
+        setResearchError(
+          "No new leads were returned for this search. Try broadening your target industry or location."
+        );
+      } else {
+        setLeads((prev) => {
+          const existingIds = new Set(prev.map((l) => l.id));
+          const fresh = result.leads.filter((l) => !existingIds.has(l.id));
+          return [...fresh, ...prev];
+        });
+      }
       setHasCompletedRun(true);
       setSearchesCount((c) => c + 1);
+      setHistory((prev) => [
+        {
+          query: query.icpDescription || `${query.industry} in ${query.location}`,
+          industry: query.industry || "General",
+          location: query.location || "Global",
+          count: result.leads.length,
+          date: new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+          }),
+        },
+        ...prev,
+      ]);
+    } catch (err) {
+      setResearchError(
+        err instanceof Error
+          ? err.message
+          : "Unable to reach backend API. Start FastAPI on http://localhost:8000."
+      );
     } finally {
       setIsDiscovering(false);
     }
@@ -108,7 +155,13 @@ export default function HomePage() {
     );
   };
 
-  if (surface === "landing") {
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  if (!isClient || surface === "landing") {
     return (
       <LandingPage
         onEnterWorkspace={handleEnterWorkspace}
@@ -117,18 +170,14 @@ export default function HomePage() {
     );
   }
 
-  if (surface === "signin" || surface === "signup" || !currentUser) {
+  if (surface === "signin" || surface === "signup") {
     return (
       <AuthScreen
-        initialMode={surface === "signup" ? "signup" : "signin"}
+        initialMode={surface}
         onBack={() => setSurface("landing")}
         onSuccess={(user) => {
-          setCurrentUser(user);
-          setUserInitial((user.name[0] || "U").toUpperCase());
-          fetchSavedLeads().then((saved) => {
-            if (saved.length > 0) setLeads(saved);
-          });
-          setActiveTab(pendingTab);
+          setUserInitial((user.name[0] || "M").toUpperCase());
+          setActiveTab("overview");
           setSurface("workspace");
         }}
       />
@@ -138,7 +187,7 @@ export default function HomePage() {
   const savedLeads = leads.filter((l) => savedIds.includes(l.id));
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-[#0B0D14] dark:text-slate-100 lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#FAF8FF] text-slate-900 dark:bg-[#7C3AED] dark:text-slate-100 lg:flex-row">
       <WorkspaceSidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -150,7 +199,7 @@ export default function HomePage() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Workspace Bar */}
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#11131C]/90">
+        <header className="sticky top-0 z-20 border-b border-[#8B5CF6]/35 bg-[#FAF8FF]/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#7C3AED]/90">
           <div className="flex items-center justify-between px-5 py-3 sm:px-8">
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <span>Workspace</span>
@@ -187,7 +236,7 @@ export default function HomePage() {
                 <Bell className="h-4 w-4" />
               </button>
 
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-100 text-xs font-bold text-[#5E2BFF] dark:bg-violet-950 dark:text-violet-300">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8FF] text-xs font-bold text-[#7C3AED] dark:bg-[#7C3AED]/30 dark:text-[#F5F3FF]">
                 {userInitial}
               </div>
             </div>
@@ -206,12 +255,19 @@ export default function HomePage() {
           )}
 
           {activeTab === "research" && (
-            <NewResearchView
-              onRunResearch={handleRunResearch}
-              isLoading={isDiscovering}
-              hasCompletedRun={hasCompletedRun}
-              onViewResults={() => setActiveTab("leads")}
-            />
+            <div className="space-y-4">
+              {researchError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+                  {researchError}
+                </div>
+              )}
+              <NewResearchView
+                onRunResearch={handleRunResearch}
+                isLoading={isDiscovering}
+                hasCompletedRun={hasCompletedRun}
+                onViewResults={() => setActiveTab("leads")}
+              />
+            </div>
           )}
 
           {activeTab === "leads" && (
@@ -244,6 +300,7 @@ export default function HomePage() {
 
           {activeTab === "history" && (
             <SearchHistoryView
+              history={history}
               onNewResearch={() => setActiveTab("research")}
               onOpenLeads={() => setActiveTab("leads")}
             />
@@ -262,7 +319,7 @@ export default function HomePage() {
           )}
         </main>
 
-        <footer className="border-t border-slate-200 px-5 py-4 text-[11px] text-slate-400 dark:border-slate-800 sm:px-8">
+        <footer className="border-t border-[#8B5CF6]/35 px-5 py-4 text-[11px] text-slate-400 dark:border-slate-800 sm:px-8">
           © 2026 Leadora. Find smarter. Connect better.
         </footer>
       </div>
