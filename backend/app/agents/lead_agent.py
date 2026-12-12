@@ -1,3 +1,4 @@
+import asyncio
 import json
 import re
 import uuid
@@ -100,18 +101,22 @@ class LeadResearchAgent:
             : request.target_count
         ]
 
-        leads: List[LeadRecord] = []
-        for idx, company in enumerate(candidates):
+        async def _safe_research(idx: int, company: Dict[str, str]) -> Optional[LeadRecord]:
             try:
-                lead = await self._research_single_company(
+                return await self._research_single_company(
                     company=company,
                     request=request,
                     allow_crawl=request.deep_research and idx < 2,
                 )
-                leads.append(lead)
             except CreditBudgetExceeded:
-                # Stop enriching remaining candidates cleanly if per-run budget is reached.
-                break
+                return None
+            except Exception:
+                return None
+
+        results = await asyncio.gather(
+            *(_safe_research(idx, company) for idx, company in enumerate(candidates))
+        )
+        leads: List[LeadRecord] = [lead for lead in results if lead is not None]
 
         leads.sort(
             key=lambda item: item.score.total_score if item.score else 0,

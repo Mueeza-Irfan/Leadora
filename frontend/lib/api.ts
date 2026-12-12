@@ -178,7 +178,7 @@ export async function discoverLeads(
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 90000);
+  const timeout = setTimeout(() => controller.abort(), 180000);
   try {
     const res = await fetch(`${API_BASE_URL}/api/leads/discover`, {
       method: "POST",

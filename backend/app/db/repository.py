@@ -37,37 +37,41 @@ class LeadRepository:
         if not self._client:
             return
 
-        self._client.table("discovery_runs").insert(
-            {
-                "id": response.run_id,
-                "industry": request.industry,
-                "location": request.location,
-                "icp_description": request.icp_description,
-                "credit_usage": response.credit_usage.model_dump(mode="json"),
-                "mock_mode": response.mock_mode,
-            }
-        ).execute()
+        try:
+            self._client.table("discovery_runs").insert(
+                {
+                    "id": response.run_id,
+                    "industry": request.industry,
+                    "location": request.location,
+                    "icp_description": request.icp_description,
+                    "credit_usage": response.credit_usage.model_dump(mode="json"),
+                    "mock_mode": response.mock_mode,
+                }
+            ).execute()
 
-        rows = [
-            {
-                "id": lead.id,
-                "run_id": response.run_id,
-                "company_name": lead.company_name,
-                "website": lead.website,
-                "industry": lead.industry,
-                "location": lead.location,
-                "description": lead.description,
-                "signals": [s.model_dump(mode="json") for s in lead.signals],
-                "score": lead.score.model_dump(mode="json") if lead.score else None,
-                "outreach": lead.outreach.model_dump(mode="json") if lead.outreach else None,
-                "source_urls": lead.source_urls,
-                "total_score": lead.score.total_score if lead.score else 0,
-                "researched_at": lead.researched_at.isoformat(),
-            }
-            for lead in response.leads
-        ]
-        if rows:
-            self._client.table("leads").insert(rows).execute()
+            rows = [
+                {
+                    "id": lead.id,
+                    "run_id": response.run_id,
+                    "company_name": lead.company_name,
+                    "website": lead.website,
+                    "industry": lead.industry,
+                    "location": lead.location,
+                    "description": lead.description,
+                    "signals": [s.model_dump(mode="json") for s in lead.signals],
+                    "score": lead.score.model_dump(mode="json") if lead.score else None,
+                    "outreach": lead.outreach.model_dump(mode="json") if lead.outreach else None,
+                    "source_urls": lead.source_urls,
+                    "total_score": lead.score.total_score if lead.score else 0,
+                    "researched_at": lead.researched_at.isoformat(),
+                }
+                for lead in response.leads
+            ]
+            if rows:
+                self._client.table("leads").insert(rows).execute()
+        except Exception:
+            # Keep in-memory results working even if Supabase permissions/tables are not ready.
+            pass
 
     def list_leads(self, limit: int = 50) -> List[LeadRecord]:
         """Return saved leads ordered by highest total score."""
