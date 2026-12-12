@@ -14,7 +14,9 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  X,
 } from "lucide-react";
+import { useState } from "react";
 import { LeadoraLogo } from "./LeadoraLogo";
 
 interface LandingPageProps {
@@ -26,6 +28,8 @@ export function LandingPage({
   onEnterWorkspace,
   onOpenAuth,
 }: LandingPageProps) {
+  const [showVideoDemo, setShowVideoDemo] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#FAF8FF] text-slate-900 dark:bg-[#1C1530] dark:text-slate-100">
       {/* Top Navigation */}
@@ -101,7 +105,7 @@ export function LandingPage({
               </button>
               <button
                 type="button"
-                onClick={() => onEnterWorkspace("overview")}
+                onClick={() => setShowVideoDemo(true)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF] px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-[#FAF8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Explore live demo
@@ -443,6 +447,38 @@ export function LandingPage({
           </span>
         </div>
       </footer>
+      {showVideoDemo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={() => setShowVideoDemo(false)}
+        >
+          <div
+            className="relative w-full max-w-4xl rounded-2xl border border-slate-700 bg-[#121521] p-3 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between px-1">
+              <span className="text-xs font-semibold text-white">
+                Leadora — Live Product Demo
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowVideoDemo(false)}
+                aria-label="Close video demo"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <video
+              src="/demo-video.mp4"
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[75vh] w-full rounded-xl bg-black"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
