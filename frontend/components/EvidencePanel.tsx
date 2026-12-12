@@ -185,7 +185,7 @@ export function EvidencePanel({
                   <h4 className="mt-2 text-xs font-semibold text-slate-900">
                     {sig.title}
                   </h4>
-                  <p className="mt-1 text-xs text-slate-600">{sig.detail}</p>
+                  <p className="mt-1 break-all text-xs text-slate-600">{sig.detail}</p>
                   <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
                     <span>Confidence: {sig.confidence}%</span>
                     <a
@@ -226,7 +226,7 @@ export function EvidencePanel({
                     </a>
                     <OlostepMethodBadge method={item.method} />
                   </div>
-                  <blockquote className="mt-2 border-l-2 border-emerald-400 pl-2.5 text-xs italic text-slate-600">
+                  <blockquote className="mt-2 break-all border-l-2 border-emerald-400 pl-2.5 text-xs italic text-slate-600">
                     &ldquo;{item.snippet}&rdquo;
                   </blockquote>
                 </div>
@@ -320,7 +320,7 @@ export function EvidencePanel({
               ) : (
                 <RefreshCw className="h-3.5 w-3.5" />
               )}
-              Regenerate Draft
+              Regenerate Email
             </button>
 
             <button
