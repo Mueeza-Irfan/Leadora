@@ -390,6 +390,7 @@ export default function HomePage() {
 
           {activeTab === "history" && (
             <SearchHistoryView
+              history={[]}
               onNewResearch={() => setActiveTab("research")}
               onOpenLeads={() => setActiveTab("leads")}
             />
