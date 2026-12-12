@@ -20,6 +20,19 @@ interface NewResearchViewProps {
   onViewResults: () => void;
 }
 
+const INDUSTRY_OPTIONS = [
+  "B2B SaaS",
+  "E-commerce",
+  "FinTech",
+  "HealthTech",
+  "Real Estate",
+  "AI & Automation",
+  "Marketing & Agency",
+  "Logistics & Supply Chain",
+  "EdTech",
+  "Other",
+];
+
 const SIGNAL_CHECKBOXES: { id: SignalCategory; label: string }[] = [
   { id: "hiring", label: "Hiring" },
   { id: "expansion", label: "Expansion" },
@@ -45,7 +58,9 @@ export function NewResearchView({
 }: NewResearchViewProps) {
   const [icpDescription, setIcpDescription] = useState("");
   const [industry, setIndustry] = useState("");
+  const [customIndustry, setCustomIndustry] = useState("");
   const [location, setLocation] = useState("");
+  const [city, setCity] = useState("");
   const [companySize, setCompanySize] = useState("Any company size");
   const [signalFocus, setSignalFocus] = useState<SignalCategory[]>([
     "hiring",
@@ -61,9 +76,16 @@ export function NewResearchView({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    const resolvedIndustry =
+      industry === "Other" ? customIndustry.trim() : industry;
+    const resolvedLocation = city.trim()
+      ? location
+        ? `${city.trim()}, ${location}`
+        : city.trim()
+      : location;
     await onRunResearch({
-      industry,
-      location,
+      industry: resolvedIndustry,
+      location: resolvedLocation,
       icpDescription: `${icpDescription} (${companySize})`,
       signalFocus,
       maxLeads,
@@ -128,13 +150,27 @@ export function NewResearchView({
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Target industry
               </label>
-              <input
-                type="text"
+              <select
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                placeholder="e.g. B2B SaaS, FinTech, HealthTech"
                 className="mt-1.5 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
+              >
+                <option value="">Select target industry</option>
+                {INDUSTRY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              {industry === "Other" && (
+                <input
+                  type="text"
+                  value={customIndustry}
+                  onChange={(e) => setCustomIndustry(e.target.value)}
+                  placeholder="Enter your target industry"
+                  className="mt-2 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                />
+              )}
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -152,6 +188,13 @@ export function NewResearchView({
                   </option>
                 ))}
               </select>
+              <input
+                type="text"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="City (Optional, e.g. Dubai, Austin, London)"
+                className="mt-2 w-full rounded-xl border border-[#8B5CF6]/35 bg-[#FAF8FF]/50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#7C3AED] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
             </div>
           </div>
 

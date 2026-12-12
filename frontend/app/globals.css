@@ -58,3 +58,24 @@ html.dark .text-slate-600 {
 html.dark .text-slate-500 {
   color: #94a3b8 !important;
 }
+
+/* Subtle 3D elevation & smooth motion */
+.rounded-2xl,
+.rounded-3xl {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rounded-2xl:hover,
+.rounded-3xl:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px rgba(94, 43, 255, 0.16);
+}
+
+button {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
