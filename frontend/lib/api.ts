@@ -17,6 +17,7 @@ export interface AuthUser {
   name: string;
   email: string;
   workspace: string;
+  avatar_url?: string | null;
 }
 
 export interface AuthResponse {
@@ -166,6 +167,30 @@ export function buildTraceForQuery(
       status: "completed",
     },
   ];
+}
+
+export async function updateUserProfile(payload: {
+  name?: string;
+  workspace?: string;
+  avatar_url?: string;
+}): Promise<AuthUser> {
+  const token = getStoredToken();
+  if (!token) {
+    throw new Error("Please sign in to update your profile.");
+  }
+  const res = await fetch(`${API_BASE_URL}/api/auth/profile`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || "Unable to update profile.");
+  }
+  return data as AuthUser;
 }
 
 export async function fetchSavedLeads(): Promise<Lead[]> {

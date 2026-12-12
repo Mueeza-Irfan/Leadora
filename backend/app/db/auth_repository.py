@@ -51,6 +51,7 @@ class UserRepository:
                     email TEXT UNIQUE NOT NULL,
                     workspace TEXT NOT NULL,
                     password_hash TEXT NOT NULL,
+                    avatar_url TEXT DEFAULT '',
                     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
                 )
                 """
@@ -96,10 +97,39 @@ class UserRepository:
 
         with closing(self._connect()) as conn:
             row = conn.execute(
-                "SELECT id, name, email, workspace FROM users WHERE id = ?",
+                "SELECT id, name, email, workspace, COALESCE(avatar_url, '') AS avatar_url FROM users WHERE id = ?",
                 (user_id,),
             ).fetchone()
             return dict(row) if row else None
+
+    def update_profile(
+        self,
+        user_id: str,
+        name: Optional[str] = None,
+        workspace: Optional[str] = None,
+        avatar_url: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        updates: Dict[str, Any] = {}
+        if name is not None and name.strip():
+            updates["name"] = name.strip()
+        if workspace is not None and workspace.strip():
+            updates["workspace"] = workspace.strip()
+        if avatar_url is not None:
+            updates["avatar_url"] = avatar_url
+
+        if updates and self._client:
+            try:
+                self._client.table("users").update(updates).eq("id", user_id).execute()
+            except Exception:
+                pass
+
+        if updates:
+            set_clauses = ", ".join(f"{k} = ?" for k in updates)
+            values = list(updates.values()) + [user_id]
+            with closing(self._connect()) as conn, conn:
+                conn.execute(f"UPDATE users SET {set_clauses} WHERE id = ?", values)
+
+        return self.get_by_id(user_id)
 
     def create_user(
         self, name: str, email: str, workspace: str, password_hash: str

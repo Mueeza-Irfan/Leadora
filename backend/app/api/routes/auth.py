@@ -32,6 +32,13 @@ class UserProfile(BaseModel):
     name: str
     email: str
     workspace: str
+    avatar_url: Optional[str] = None
+
+
+class ProfileUpdateRequest(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=2, max_length=100)
+    workspace: Optional[str] = Field(default=None, min_length=1, max_length=120)
+    avatar_url: Optional[str] = Field(default=None, max_length=2_000_000)
 
 
 class AuthResponse(BaseModel):
@@ -121,3 +128,24 @@ async def signin(payload: SigninRequest) -> AuthResponse:
 async def me(current_user: Dict[str, Any] = Depends(get_current_user)) -> UserProfile:
     """Return the currently authenticated user's profile."""
     return UserProfile(**current_user)
+
+
+@router.patch("/profile", response_model=UserProfile)
+async def update_profile(
+    payload: ProfileUpdateRequest,
+    current_user: Dict[str, Any] = Depends(get_current_user),
+) -> UserProfile:
+    """Update the authenticated user's name, workspace, or avatar DP."""
+    repo = get_user_repository()
+    updated = repo.update_profile(
+        user_id=str(current_user["id"]),
+        name=payload.name,
+        workspace=payload.workspace,
+        avatar_url=payload.avatar_url,
+    )
+    if not updated:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found.",
+        )
+    return UserProfile(**updated)
