@@ -96,6 +96,7 @@ export default function HomePage() {
       if (user) {
         setCurrentUser(user);
         setUserInitial((user.name[0] || "U").toUpperCase());
+        setSurface("workspace");
         fetchSavedLeads().then((saved) => {
           if (saved.length > 0) setLeads(saved);
         });
